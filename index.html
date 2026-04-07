@@ -1,219 +1,285 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#378ADD">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="AP ECET 2026 Free Mock Test — Physics & Chemistry. 100 questions, 90 minutes, based on official syllabus.">
+<title>AP ECET 2026 — Mock Test Portal</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--font-sans,sans-serif);background:var(--color-background-tertiary,#f5f5f5);color:var(--color-text-primary,#111);min-height:100vh}
-#app{max-width:900px;margin:0 auto;padding:16px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f0f4f8;color:#111;min-height:100vh;-webkit-font-smoothing:antialiased}
+
+#app{max-width:860px;margin:0 auto;padding:16px 14px 24px}
 .screen{display:none}.screen.active{display:block}
 
 /* HOME */
-.home-header{background:var(--color-background-primary,#fff);border:0.5px solid var(--color-border-tertiary,#e0e0e0);border-radius:12px;padding:28px;text-align:center;margin-bottom:16px}
-.home-header h1{font-size:22px;font-weight:500;color:var(--color-text-primary,#111);margin-bottom:6px}
-.home-header p{font-size:14px;color:var(--color-text-secondary,#666)}
-.subject-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
-.subject-card{background:var(--color-background-primary,#fff);border:0.5px solid var(--color-border-tertiary,#e0e0e0);border-radius:12px;padding:20px;cursor:pointer;transition:border-color 0.15s}
-.subject-card:hover{border-color:var(--color-border-primary,#aaa)}
-.subject-card.selected{border:2px solid #378ADD;background:var(--color-background-info,#e6f1fb)}
-.subject-card h2{font-size:16px;font-weight:500;margin-bottom:6px}
-.subject-card p{font-size:13px;color:var(--color-text-secondary,#666)}
-.badge{display:inline-block;font-size:11px;padding:3px 8px;border-radius:6px;margin-top:8px;font-weight:500}
+.home-header{background:#fff;border:1px solid #e5e9ef;border-radius:16px;padding:28px 20px;text-align:center;margin-bottom:16px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.home-header h1{font-size:20px;font-weight:600;color:#111;margin-bottom:6px;line-height:1.3}
+.home-header p{font-size:13px;color:#666}
+.subject-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.subject-card{background:#fff;border:1.5px solid #e5e9ef;border-radius:14px;padding:18px 16px;cursor:pointer;transition:border-color .15s,background .15s;-webkit-user-select:none;user-select:none}
+.subject-card:active{background:#f0f7ff}
+.subject-card.selected{border-color:#378ADD;background:#e8f3fd}
+.subject-card h2{font-size:16px;font-weight:600;margin-bottom:6px}
+.badge{display:inline-block;font-size:11px;padding:3px 8px;border-radius:6px;margin-top:2px;font-weight:600}
 .badge-blue{background:#B5D4F4;color:#0C447C}
 .badge-green{background:#C0DD97;color:#3B6D11}
-.units-list{font-size:12px;color:var(--color-text-secondary,#666);margin-top:8px;line-height:1.6}
-.start-btn{width:100%;padding:14px;background:#378ADD;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:500;cursor:pointer;margin-top:8px}
-.start-btn:hover{background:#185FA5}
+.units-list{font-size:12px;color:#666;margin-top:10px;line-height:1.7}
+.info-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.info-card{background:#fff;border:1px solid #e5e9ef;border-radius:10px;padding:12px 8px;text-align:center}
+.info-card .num{font-size:20px;font-weight:600;color:#378ADD}
+.info-card .lbl{font-size:11px;color:#888;margin-top:2px}
+.start-btn{width:100%;padding:16px;background:#378ADD;color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:600;cursor:pointer;transition:background .15s}
+.start-btn:active{background:#2870c0}
 .start-btn:disabled{background:#B5D4F4;cursor:not-allowed}
-.info-bar{display:flex;gap:12px;margin-bottom:16px}
-.info-card{flex:1;background:var(--color-background-secondary,#f8f8f8);border-radius:8px;padding:12px;text-align:center}
-.info-card .num{font-size:20px;font-weight:500}
-.info-card .lbl{font-size:12px;color:var(--color-text-secondary,#666);margin-top:2px}
 
-/* EXAM */
-.exam-header{background:var(--color-background-primary,#fff);border:0.5px solid var(--color-border-tertiary,#e0e0e0);border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
-.exam-title{font-size:15px;font-weight:500;flex:1}
-.timer{font-size:14px;font-weight:500;color:#E24B4A;background:#FCEBEB;padding:5px 12px;border-radius:6px;min-width:70px;text-align:center}
+/* EXAM HEADER */
+.exam-header{background:#fff;border:1px solid #e5e9ef;border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:10px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.06);flex-wrap:wrap}
+.exam-title{font-size:14px;font-weight:600;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.timer{font-size:15px;font-weight:700;color:#E24B4A;background:#FCEBEB;padding:6px 12px;border-radius:8px;min-width:72px;text-align:center;flex-shrink:0;font-variant-numeric:tabular-nums}
 .timer.ok{color:#3B6D11;background:#EAF3DE}
-.progress-bar-wrap{width:100%;height:6px;background:var(--color-background-secondary,#eee);border-radius:3px;margin-top:8px}
-.progress-bar{height:6px;background:#378ADD;border-radius:3px;transition:width 0.3s}
-.progress-text{font-size:12px;color:var(--color-text-secondary,#666);margin-top:4px}
+.progress-row{display:flex;align-items:center;gap:10px;width:100%}
+.progress-bar-wrap{flex:1;height:6px;background:#e8ecf0;border-radius:3px}
+.progress-bar{height:6px;background:#378ADD;border-radius:3px;transition:width .3s}
+.progress-text{font-size:11px;color:#888;white-space:nowrap;flex-shrink:0}
 
-.question-panel{background:var(--color-background-primary,#fff);border:0.5px solid var(--color-border-tertiary,#e0e0e0);border-radius:12px;padding:20px;margin-bottom:12px}
-.q-meta{font-size:12px;color:var(--color-text-secondary,#666);margin-bottom:8px}
-.q-num{font-size:13px;font-weight:500;color:#378ADD;margin-bottom:6px}
-.q-text{font-size:15px;line-height:1.6;margin-bottom:16px}
-.options{display:flex;flex-direction:column;gap:8px}
-.opt{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border:0.5px solid var(--color-border-tertiary,#e0e0e0);border-radius:8px;cursor:pointer;transition:all 0.12s;font-size:14px;line-height:1.5}
-.opt:hover{border-color:#378ADD;background:#E6F1FB}
-.opt.selected{border-color:#378ADD;background:#E6F1FB}
-.opt-label{font-weight:500;min-width:18px;color:#378ADD}
-
-.nav-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.nav-btn{padding:8px 16px;border:0.5px solid var(--color-border-secondary,#ccc);border-radius:8px;background:var(--color-background-primary,#fff);cursor:pointer;font-size:13px;transition:all 0.12s}
-.nav-btn:hover{background:var(--color-background-secondary,#f0f0f0)}
-.nav-btn.primary{background:#378ADD;color:#fff;border-color:#378ADD}
-.nav-btn.primary:hover{background:#185FA5}
-.nav-btn.danger{background:#E24B4A;color:#fff;border-color:#E24B4A}
-
-.palette-wrap{background:var(--color-background-primary,#fff);border:0.5px solid var(--color-border-tertiary,#e0e0e0);border-radius:12px;padding:14px;margin-bottom:12px}
-.palette-title{font-size:12px;color:var(--color-text-secondary,#666);margin-bottom:8px}
-.palette{display:flex;flex-wrap:wrap;gap:5px}
-.pq{width:30px;height:30px;border-radius:6px;border:0.5px solid var(--color-border-tertiary,#ccc);background:var(--color-background-secondary,#f5f5f5);font-size:11px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.12s}
-.pq:hover{border-color:#378ADD}
+/* PALETTE */
+.palette-wrap{background:#fff;border:1px solid #e5e9ef;border-radius:14px;padding:12px 14px;margin-bottom:12px;overflow:hidden}
+.palette-toggle{display:flex;align-items:center;justify-content:space-between;cursor:pointer;-webkit-user-select:none;user-select:none;gap:8px}
+.palette-title{font-size:12px;color:#555;font-weight:500}
+.palette-arrow{font-size:12px;color:#888;transition:transform .2s;display:inline-block;flex-shrink:0}
+.palette-arrow.open{transform:rotate(180deg)}
+.palette-body{margin-top:10px}
+.palette-body.collapsed{display:none}
+.palette{display:flex;flex-wrap:wrap;gap:6px}
+.pq{width:34px;height:34px;border-radius:8px;border:1.5px solid #d8dde3;background:#f5f7f9;font-size:11px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .12s;color:#444}
+.pq:active{opacity:.7}
 .pq.answered{background:#C0DD97;color:#27500A;border-color:#639922}
-.pq.current{border:2px solid #378ADD;background:#E6F1FB}
+.pq.current{border-color:#378ADD;background:#E6F1FB;color:#185FA5}
+.palette-legend{display:flex;gap:12px;margin-top:10px;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:11px;color:#666}
+.legend-dot{width:12px;height:12px;border-radius:3px;flex-shrink:0}
+.ld-answered{background:#C0DD97;border:1px solid #639922}
+.ld-current{background:#E6F1FB;border:1.5px solid #378ADD}
+.ld-empty{background:#f5f7f9;border:1.5px solid #d8dde3}
+
+/* QUESTION */
+.question-panel{background:#fff;border:1px solid #e5e9ef;border-radius:14px;padding:20px 16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.q-meta{font-size:11px;color:#888;margin-bottom:6px;font-weight:500;text-transform:uppercase;letter-spacing:.03em}
+.q-num{font-size:13px;font-weight:600;color:#378ADD;margin-bottom:8px}
+.q-text{font-size:15px;line-height:1.65;margin-bottom:18px;color:#111}
+.options{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:12px;padding:13px 14px;border:1.5px solid #e5e9ef;border-radius:10px;cursor:pointer;transition:all .12s;font-size:14px;line-height:1.5;min-height:48px;-webkit-user-select:none;user-select:none}
+.opt:active{background:#f0f7ff}
+.opt.selected{border-color:#378ADD;background:#E6F1FB}
+.opt-label{font-weight:700;min-width:20px;color:#378ADD;flex-shrink:0;padding-top:1px}
+
+/* NAV BAR */
+.nav-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:4px}
+.nav-btn{padding:10px 18px;border:1.5px solid #d5dae0;border-radius:10px;background:#fff;cursor:pointer;font-size:14px;font-weight:500;transition:all .12s;min-height:44px;display:flex;align-items:center;justify-content:center}
+.nav-btn:active{background:#f0f0f0}
+.nav-btn.ghost{color:#444;flex:1}
+.nav-btn.danger{background:#E24B4A;color:#fff;border-color:#E24B4A}
+.nav-btn.danger:active{background:#c93c3b}
+.nav-btn.clr{color:#854F0B;flex-shrink:0}
 
 /* RESULT */
-.result-header{background:var(--color-background-primary,#fff);border:0.5px solid var(--color-border-tertiary,#e0e0e0);border-radius:12px;padding:24px;text-align:center;margin-bottom:16px}
-.score-ring{width:110px;height:110px;margin:0 auto 16px;position:relative}
-.score-ring svg{width:110px;height:110px}
-.score-val{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:22px;font-weight:500;color:var(--color-text-primary,#111)}
-.score-label{font-size:13px;color:var(--color-text-secondary,#666)}
-.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
-.stat-box{background:var(--color-background-primary,#fff);border:0.5px solid var(--color-border-tertiary,#e0e0e0);border-radius:8px;padding:12px;text-align:center}
-.stat-box .n{font-size:20px;font-weight:500}
-.stat-box .l{font-size:12px;color:var(--color-text-secondary,#666);margin-top:2px}
-.correct-n{color:#3B6D11}
-.wrong-n{color:#A32D2D}
-.skip-n{color:#854F0B}
-.total-n{color:#185FA5}
-
-.review-section{background:var(--color-background-primary,#fff);border:0.5px solid var(--color-border-tertiary,#e0e0e0);border-radius:12px;padding:18px;margin-bottom:16px}
-.review-section h3{font-size:15px;font-weight:500;margin-bottom:14px}
-.review-q{padding:14px;border:0.5px solid var(--color-border-tertiary,#e0e0e0);border-radius:8px;margin-bottom:10px}
-.review-q .rq-num{font-size:12px;color:var(--color-text-secondary,#666);margin-bottom:4px}
-.review-q .rq-text{font-size:14px;line-height:1.5;margin-bottom:10px}
-.review-opt{font-size:13px;padding:6px 10px;border-radius:6px;margin-bottom:4px;display:flex;gap:8px;align-items:flex-start}
+.result-header{background:#fff;border:1px solid #e5e9ef;border-radius:16px;padding:28px 20px;text-align:center;margin-bottom:14px}
+.score-ring{width:120px;height:120px;margin:0 auto 16px;position:relative}
+.score-ring svg{width:120px;height:120px}
+.score-val{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:24px;font-weight:700;color:#111}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.stat-box{background:#fff;border:1px solid #e5e9ef;border-radius:10px;padding:14px 8px;text-align:center}
+.stat-box .n{font-size:22px;font-weight:700}
+.stat-box .l{font-size:11px;color:#888;margin-top:3px}
+.correct-n{color:#3B6D11}.wrong-n{color:#A32D2D}.skip-n{color:#854F0B}.total-n{color:#185FA5}
+.result-actions{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.retry-btn{width:100%;padding:14px;background:#378ADD;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;min-height:48px}
+.retry-btn:active{background:#2870c0}
+.home-btn{width:100%;padding:14px;background:#fff;color:#333;border:1.5px solid #d5dae0;border-radius:12px;font-size:15px;font-weight:500;cursor:pointer;min-height:48px}
+.home-btn:active{background:#f5f5f5}
+.review-section{background:#fff;border:1px solid #e5e9ef;border-radius:14px;padding:18px 16px;margin-bottom:16px}
+.review-section h3{font-size:15px;font-weight:600;margin-bottom:14px}
+.filter-tabs{display:flex;gap:8px;margin-bottom:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+.filter-tabs::-webkit-scrollbar{display:none}
+.ftab{padding:7px 14px;border:1.5px solid #d5dae0;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer;background:#fff;white-space:nowrap;flex-shrink:0;min-height:36px;transition:all .12s}
+.ftab.active{background:#378ADD;color:#fff;border-color:#378ADD}
+.review-q{padding:14px 12px;border:1px solid #e5e9ef;border-radius:10px;margin-bottom:10px}
+.review-q .rq-num{font-size:11px;color:#888;margin-bottom:4px;font-weight:500}
+.review-q .rq-text{font-size:14px;line-height:1.55;margin-bottom:10px;color:#111}
+.review-opt{font-size:13px;padding:7px 10px;border-radius:7px;margin-bottom:4px;display:flex;gap:8px;align-items:flex-start}
 .review-opt.correct{background:#EAF3DE;color:#27500A}
 .review-opt.wrong{background:#FCEBEB;color:#791F1F}
 .review-opt.missed{background:#EAF3DE;color:#27500A}
-.opt-icon{font-weight:500;min-width:16px}
-.filter-tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
-.ftab{padding:6px 12px;border:0.5px solid var(--color-border-secondary,#ccc);border-radius:6px;font-size:12px;cursor:pointer;background:var(--color-background-primary,#fff);transition:all 0.12s}
-.ftab.active{background:#378ADD;color:#fff;border-color:#378ADD}
-.retry-btn{width:100%;padding:12px;background:#378ADD;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;margin-bottom:8px}
-.retry-btn:hover{background:#185FA5}
-.home-btn{width:100%;padding:12px;background:var(--color-background-primary,#fff);color:var(--color-text-primary,#111);border:0.5px solid var(--color-border-secondary,#ccc);border-radius:8px;font-size:14px;cursor:pointer}
+.opt-icon{font-weight:700;min-width:16px;flex-shrink:0}
 
+/* ─── MOBILE ─────────────────────────────────── */
 @media(max-width:540px){
-.subject-cards{grid-template-columns:1fr}
-.stats-grid{grid-template-columns:repeat(2,1fr)}
-.exam-header{flex-direction:column;align-items:flex-start}
+  #app{padding:0 0 90px}
+
+  /* Home */
+  #home{padding:12px 12px 24px}
+  .home-header{padding:20px 16px;border-radius:12px;margin-bottom:12px}
+  .home-header h1{font-size:16px}
+  .home-header p{font-size:12px}
+  .subject-cards{grid-template-columns:1fr;gap:10px;margin-bottom:12px}
+  .subject-card{padding:16px 14px;border-radius:12px}
+  .subject-card h2{font-size:15px}
+  .info-bar{grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+  .info-card .num{font-size:18px}
+  .start-btn{padding:15px;font-size:15px;border-radius:10px}
+
+  /* Exam — sticky header */
+  #exam{padding:0}
+  .exam-header{position:sticky;top:0;z-index:100;border-radius:0;border-left:none;border-right:none;border-top:none;margin:0 0 10px;padding:10px 14px}
+  .exam-title{font-size:13px}
+  .timer{font-size:14px;padding:5px 10px;min-width:62px}
+
+  /* Palette */
+  .palette-wrap{border-radius:10px;margin:0 10px 10px;padding:10px 12px}
+  .pq{width:30px;height:30px;font-size:10px;border-radius:6px}
+
+  /* Question */
+  .question-panel{border-radius:10px;padding:14px 12px;margin:0 10px 10px;box-shadow:none}
+  .q-text{font-size:14px;margin-bottom:14px}
+  .opt{padding:12px;font-size:13.5px;min-height:50px;border-radius:9px;gap:10px}
+
+  /* Fixed bottom nav */
+  .nav-bar{position:fixed;bottom:0;left:0;right:0;z-index:200;background:#fff;border-top:1px solid #e0e4ea;padding:8px 12px 10px;gap:8px;flex-wrap:nowrap;box-shadow:0 -2px 12px rgba(0,0,0,.08)}
+  .nav-btn{padding:9px 12px;font-size:13px;min-height:42px;border-radius:9px;flex:1}
+  .nav-btn.clr{flex:none;padding:9px 10px;font-size:12px}
+  .nav-btn.danger{flex:none;padding:9px 12px}
+
+  /* Result */
+  #result{padding:12px 12px 24px}
+  .result-header{padding:22px 14px;border-radius:12px}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+  .stat-box .n{font-size:20px}
+  .review-section{padding:14px 12px;border-radius:12px}
+  .review-q{padding:12px 10px}
+}
+
+@media(max-width:360px){
+  .home-header h1{font-size:15px}
+  .q-text{font-size:13.5px}
+  .opt{font-size:13px}
+  .pq{width:26px;height:26px;font-size:9px}
 }
 </style>
 </head>
 <body>
 <div id="app">
 
-<!-- HOME SCREEN -->
+<!-- HOME -->
 <div id="home" class="screen active">
-<div class="home-header">
-<h1>AP ECET 2026 — Mock Test Portal</h1>
-<p>Diploma Holders in Engineering &nbsp;|&nbsp; Based on Official Syllabus</p>
-</div>
-<div class="subject-cards">
-<div class="subject-card" id="card-phy" onclick="selectSubject('physics')">
-<h2>Physics</h2>
-<div class="badge badge-blue">100 Questions</div>
-<div class="units-list">
-Unit 1: Units &amp; Dimensions<br>
-Unit 2: Elements of Vectors<br>
-Unit 3: Kinematics<br>
-Unit 4: Work, Power &amp; Energy<br>
-Unit 5: Acoustics<br>
-Unit 6: Heat<br>
-Unit 7: Modern Physics
-</div>
-</div>
-<div class="subject-card" id="card-che" onclick="selectSubject('chemistry')">
-<h2>Chemistry</h2>
-<div class="badge badge-green">100 Questions</div>
-<div class="units-list">
-Unit 1: Atomic Structure<br>
-Unit 2: Chemical Bonding<br>
-Unit 3: Solutions<br>
-Unit 4: Acids &amp; Bases<br>
-Unit 5: Electrochemistry<br>
-Unit 6: Water Technology<br>
-Unit 7: Corrosion<br>
-Unit 8: Polymers<br>
-Unit 9: Fuels<br>
-Unit 10: Environmental Chemistry
-</div>
-</div>
-</div>
-<div class="info-bar">
-<div class="info-card"><div class="num">100</div><div class="lbl">Questions</div></div>
-<div class="info-card"><div class="num">90</div><div class="lbl">Minutes</div></div>
-<div class="info-card"><div class="num">1</div><div class="lbl">Mark each</div></div>
-<div class="info-card"><div class="num">0</div><div class="lbl">Negative</div></div>
-</div>
-<button class="start-btn" id="startBtn" onclick="startExam()" disabled>Select a subject to begin</button>
+  <div class="home-header">
+    <h1>AP ECET 2026 — Mock Test Portal</h1>
+    <p>Diploma Holders in Engineering &nbsp;·&nbsp; Based on Official Syllabus</p>
+  </div>
+  <div class="subject-cards">
+    <div class="subject-card" id="card-phy" onclick="selectSubject('physics')">
+      <h2>⚛️ Physics</h2>
+      <div class="badge badge-blue">100 Questions</div>
+      <div class="units-list">
+        Unit 1: Units &amp; Dimensions<br>Unit 2: Elements of Vectors<br>Unit 3: Kinematics<br>
+        Unit 4: Work, Power &amp; Energy<br>Unit 5: Acoustics<br>Unit 6: Heat<br>Unit 7: Modern Physics
+      </div>
+    </div>
+    <div class="subject-card" id="card-che" onclick="selectSubject('chemistry')">
+      <h2>🧪 Chemistry</h2>
+      <div class="badge badge-green">100 Questions</div>
+      <div class="units-list">
+        Unit 1: Atomic Structure<br>Unit 2: Chemical Bonding<br>Unit 3: Solutions<br>
+        Unit 4: Acids &amp; Bases<br>Unit 5: Electrochemistry<br>Unit 6: Water Technology<br>
+        Unit 7: Corrosion<br>Unit 8: Polymers<br>Unit 9: Fuels<br>Unit 10: Environmental Chemistry
+      </div>
+    </div>
+  </div>
+  <div class="info-bar">
+    <div class="info-card"><div class="num">100</div><div class="lbl">Questions</div></div>
+    <div class="info-card"><div class="num">90</div><div class="lbl">Minutes</div></div>
+    <div class="info-card"><div class="num">1</div><div class="lbl">Mark each</div></div>
+    <div class="info-card"><div class="num">0</div><div class="lbl">Negative</div></div>
+  </div>
+  <button class="start-btn" id="startBtn" onclick="startExam()" disabled>Select a subject to begin</button>
 </div>
 
-<!-- EXAM SCREEN -->
+<!-- EXAM -->
 <div id="exam" class="screen">
-<div class="exam-header">
-<span class="exam-title" id="examTitle">Physics Test</span>
-<span class="timer" id="timer">90:00</span>
-<div style="width:100%">
-<div class="progress-bar-wrap"><div class="progress-bar" id="progressBar" style="width:1%"></div></div>
-<div class="progress-text" id="progressText">Question 1 of 100</div>
-</div>
-</div>
-<div class="palette-wrap">
-<div class="palette-title">Question navigator — click to jump</div>
-<div class="palette" id="palette"></div>
-</div>
-<div class="question-panel">
-<div class="q-meta" id="qMeta">Unit 1 · Units &amp; Dimensions</div>
-<div class="q-num" id="qNum">Question 1</div>
-<div class="q-text" id="qText"></div>
-<div class="options" id="options"></div>
-</div>
-<div class="nav-bar">
-<button class="nav-btn" onclick="goQ(-1)">&#8592; Prev</button>
-<button class="nav-btn" onclick="goQ(1)">Next &#8594;</button>
-<button class="nav-btn" onclick="clearAnswer()" style="margin-left:auto">Clear</button>
-<button class="nav-btn danger" onclick="confirmSubmit()">Submit Test</button>
-</div>
+  <div class="exam-header">
+    <span class="exam-title" id="examTitle">Physics Test</span>
+    <span class="timer ok" id="timer">90:00</span>
+    <div class="progress-row">
+      <div class="progress-bar-wrap"><div class="progress-bar" id="progressBar" style="width:1%"></div></div>
+      <span class="progress-text" id="progressText">1/100</span>
+    </div>
+  </div>
+  <div class="palette-wrap">
+    <div class="palette-toggle" onclick="togglePalette()">
+      <span class="palette-title">Navigator &nbsp;· &nbsp;<span id="answeredCount" style="color:#3B6D11;font-weight:600">0</span> answered</span>
+      <span class="palette-arrow" id="paletteArrow">▼</span>
+    </div>
+    <div class="palette-body collapsed" id="paletteBody">
+      <div class="palette" id="palette"></div>
+      <div class="palette-legend">
+        <div class="legend-item"><div class="legend-dot ld-answered"></div>Answered</div>
+        <div class="legend-item"><div class="legend-dot ld-current"></div>Current</div>
+        <div class="legend-item"><div class="legend-dot ld-empty"></div>Not visited</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-panel">
+    <div class="q-meta" id="qMeta"></div>
+    <div class="q-num" id="qNum">Question 1 of 100</div>
+    <div class="q-text" id="qText"></div>
+    <div class="options" id="options"></div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn ghost" onclick="goQ(-1)">← Prev</button>
+    <button class="nav-btn ghost" onclick="goQ(1)">Next →</button>
+    <button class="nav-btn clr" onclick="clearAnswer()">Clear</button>
+    <button class="nav-btn danger" onclick="confirmSubmit()">Submit</button>
+  </div>
 </div>
 
-<!-- RESULT SCREEN -->
+<!-- RESULT -->
 <div id="result" class="screen">
-<div class="result-header">
-<div class="score-ring">
-<svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="48" fill="none" stroke="var(--color-border-tertiary,#eee)" stroke-width="10"/><circle cx="55" cy="55" r="48" fill="none" stroke="#378ADD" stroke-width="10" stroke-dasharray="301.6" stroke-dashoffset="301.6" id="ringArc" stroke-linecap="round" transform="rotate(-90 55 55)"/></svg>
-<div class="score-val" id="scoreVal">0%</div>
-</div>
-<div id="resultTitle" style="font-size:16px;font-weight:500;margin-bottom:4px"></div>
-<div id="resultSub" style="font-size:13px;color:var(--color-text-secondary,#666)"></div>
-</div>
-<div class="stats-grid">
-<div class="stat-box"><div class="n correct-n" id="rCorrect">0</div><div class="l">Correct</div></div>
-<div class="stat-box"><div class="n wrong-n" id="rWrong">0</div><div class="l">Wrong</div></div>
-<div class="stat-box"><div class="n skip-n" id="rSkip">0</div><div class="l">Skipped</div></div>
-<div class="stat-box"><div class="n total-n">100</div><div class="l">Total</div></div>
-</div>
-<button class="retry-btn" onclick="retryExam()">Retry Same Subject</button>
-<button class="home-btn" onclick="goHome()">Back to Home</button>
-<div class="review-section" style="margin-top:16px">
-<h3>Answer Review</h3>
-<div class="filter-tabs">
-<div class="ftab active" onclick="filterReview('all',this)">All (100)</div>
-<div class="ftab" onclick="filterReview('correct',this)">Correct</div>
-<div class="ftab" onclick="filterReview('wrong',this)">Wrong</div>
-<div class="ftab" onclick="filterReview('skipped',this)">Skipped</div>
-</div>
-<div id="reviewList"></div>
-</div>
-</div>
+  <div class="result-header">
+    <div class="score-ring">
+      <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#eef0f3" stroke-width="11"/><circle cx="60" cy="60" r="52" fill="none" stroke="#378ADD" stroke-width="11" stroke-dasharray="326.7" stroke-dashoffset="326.7" id="ringArc" stroke-linecap="round" transform="rotate(-90 60 60)"/></svg>
+      <div class="score-val" id="scoreVal">0%</div>
+    </div>
+    <div id="resultTitle" style="font-size:17px;font-weight:700;margin-bottom:5px"></div>
+    <div id="resultSub" style="font-size:13px;color:#666"></div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-box"><div class="n correct-n" id="rCorrect">0</div><div class="l">✓ Correct</div></div>
+    <div class="stat-box"><div class="n wrong-n" id="rWrong">0</div><div class="l">✗ Wrong</div></div>
+    <div class="stat-box"><div class="n skip-n" id="rSkip">0</div><div class="l">— Skipped</div></div>
+    <div class="stat-box"><div class="n total-n">100</div><div class="l">Total</div></div>
+  </div>
+  <div class="result-actions">
+    <button class="retry-btn" onclick="retryExam()">🔁 Retry Same Subject</button>
+    <button class="home-btn" onclick="goHome()">🏠 Back to Home</button>
+  </div>
+  <div class="review-section">
+    <h3>Answer Review</h3>
+    <div class="filter-tabs">
+      <div class="ftab active" id="ftab-all" onclick="filterReview('all',this)">All (100)</div>
+      <div class="ftab" id="ftab-correct" onclick="filterReview('correct',this)">✓ Correct</div>
+      <div class="ftab" id="ftab-wrong" onclick="filterReview('wrong',this)">✗ Wrong</div>
+      <div class="ftab" id="ftab-skipped" onclick="filterReview('skipped',this)">— Skipped</div>
+    </div>
+    <div id="reviewList"></div>
+  </div>
 </div>
 
+</div>
 <script>
-var PHY_QUESTIONS = [
+var PHY_QUESTIONS=[
 {u:"Unit 1: Units & Dimensions",q:"Which of the following is a fundamental physical quantity?",o:["Force","Velocity","Mass","Pressure"],a:2},
 {u:"Unit 1: Units & Dimensions",q:"The SI unit of electric current is:",o:["Volt","Ohm","Ampere","Watt"],a:2},
 {u:"Unit 1: Units & Dimensions",q:"Which of the following is a derived unit?",o:["Kilogram","Second","Metre","Newton"],a:3},
@@ -303,40 +369,33 @@ var PHY_QUESTIONS = [
 {u:"Unit 7: Modern Physics",q:"The stopping potential in photoelectric effect depends on:",o:["Intensity only","Frequency of incident light","Both intensity and frequency","Neither"],a:1},
 ];
 
-var CHE_QUESTIONS = [
+var CHE_QUESTIONS=[
 {u:"Unit 1: Atomic Structure",q:"The fundamental particles of an atom are:",o:["Proton, Neutron, Electron","Proton, Neutron, Positron","Electron, Positron, Neutrino","Quark, Lepton, Boson"],a:0},
 {u:"Unit 1: Atomic Structure",q:"According to Bohr's theory, electrons revolve in orbits without:",o:["Gaining energy","Radiating energy","Losing or gaining energy","Moving"],a:1},
 {u:"Unit 1: Atomic Structure",q:"The quantum number that describes the shape of an orbital is:",o:["Principal quantum number n","Azimuthal quantum number l","Magnetic quantum number m","Spin quantum number s"],a:1},
 {u:"Unit 1: Atomic Structure",q:"Pauli's exclusion principle states that no two electrons in an atom can have:",o:["Same spin","Same orbital","All four quantum numbers same","Same energy"],a:2},
 {u:"Unit 1: Atomic Structure",q:"Aufbau principle states that electrons are filled in orbitals in order of:",o:["Decreasing energy","Increasing energy","Random order","Decreasing size"],a:1},
-{u:"Unit 1: Atomic Structure",q:"The electronic configuration of Sodium (Na, atomic number 11) is:",o:["2,8,1","2,8,2","2,9","2,6,3"],a:0},
-{u:"Unit 1: Atomic Structure",q:"The shape of s-orbital is:",o:["Dumbbell","Double dumbbell","Spherical","Planar"],a:2},
-{u:"Unit 1: Atomic Structure",q:"Hund's rule states that electrons in orbitals of same energy are filled with:",o:["Maximum pairing first","Maximum unpaired electrons first","Any order","Minimum spins"],a:1},
-{u:"Unit 1: Atomic Structure",q:"The maximum number of electrons in the M shell (n=3) is:",o:["2","8","18","32"],a:2},
-{u:"Unit 1: Atomic Structure",q:"The shape of p-orbital is:",o:["Spherical","Dumbbell","Double dumbbell","Tetrahedral"],a:1},
-{u:"Unit 1: Atomic Structure",q:"Electronic configuration of Calcium (atomic number 20) is:",o:["2,8,8,2","2,8,10","2,10,8","2,8,6,4"],a:0},
-{u:"Unit 1: Atomic Structure",q:"The spin quantum number can have values:",o:["0 and 1","+1/2 and −1/2","1 and 2","-1 and +1"],a:1},
-{u:"Unit 1: Atomic Structure",q:"Which quantum number determines the energy of an electron in a hydrogen atom?",o:["Azimuthal","Magnetic","Spin","Principal"],a:3},
-{u:"Unit 2: Chemical Bonding",q:"Ionic bond is formed by:",o:["Sharing of electrons","Transfer of electrons","Sharing of protons","Attraction of nuclei"],a:1},
-{u:"Unit 2: Chemical Bonding",q:"NaCl is an example of:",o:["Covalent bond","Ionic bond","Metallic bond","Hydrogen bond"],a:1},
-{u:"Unit 2: Chemical Bonding",q:"H₂ molecule is formed by:",o:["Ionic bonding","Transfer of electrons","Covalent bonding (sharing)","Metallic bonding"],a:2},
-{u:"Unit 2: Chemical Bonding",q:"Ionic compounds generally have:",o:["Low melting points","High melting points","Volatile nature","Poor conductivity in solution"],a:1},
-{u:"Unit 2: Chemical Bonding",q:"Covalent compounds are generally:",o:["Good conductors of electricity","Soluble in water only","Poor conductors of electricity","Ionic in nature"],a:2},
-{u:"Unit 2: Chemical Bonding",q:"N₂ molecule contains a:",o:["Single bond","Double bond","Triple bond","Ionic bond"],a:2},
-{u:"Unit 2: Chemical Bonding",q:"Which of the following is a covalent compound?",o:["NaCl","KCl","H₂O","MgO"],a:2},
-{u:"Unit 2: Chemical Bonding",q:"The bond formed between Na⁺ and Cl⁻ is due to:",o:["Electrostatic attraction","Electron sharing","Coordinate bond","Covalent force"],a:0},
-{u:"Unit 3: Solutions",q:"Molarity is defined as:",o:["Moles of solute per kg of solvent","Moles of solute per litre of solution","Grams of solute per litre","Equivalent of solute per litre"],a:1},
-{u:"Unit 3: Solutions",q:"Normality is defined as:",o:["Moles of solute per litre","Gram equivalents of solute per litre of solution","Moles per kg of solvent","Mass fraction of solute"],a:1},
-{u:"Unit 3: Solutions",q:"The equivalent weight of H₂SO₄ (molecular weight 98) is:",o:["98","49","24.5","196"],a:1},
-{u:"Unit 3: Solutions",q:"The normality of oxalic acid if 0.45 g is dissolved in 100 mL (eq wt = 63) is:",o:["0.071 N","0.71 N","7.1 N","0.0071 N"],a:0},
-{u:"Unit 3: Solutions",q:"Which of the following is a homogeneous mixture?",o:["Sand in water","Oil in water","Salt in water","Chalk in water"],a:2},
-{u:"Unit 3: Solutions",q:"One mole of a substance contains:",o:["6.023 × 10²¹ particles","6.023 × 10²³ particles","6.023 × 10²⁵ particles","6.023 × 10²⁰ particles"],a:1},
-{u:"Unit 3: Solutions",q:"If 4 g of NaOH (mol wt 40) is dissolved in 500 mL solution, the molarity is:",o:["0.1 M","0.2 M","0.4 M","0.05 M"],a:1},
-{u:"Unit 3: Solutions",q:"The solvent is the component present in:",o:["Smaller amount","Larger amount","Equal amount","Fixed amount"],a:1},
-{u:"Unit 3: Solutions",q:"Molality is the number of moles of solute dissolved in:",o:["1 L of solution","1 L of solvent","1 kg of solvent","1 kg of solution"],a:2},
-{u:"Unit 3: Solutions",q:"The normality of a 1M H₂SO₄ solution is:",o:["1 N","2 N","0.5 N","4 N"],a:1},
-{u:"Unit 4: Acids and Bases",q:"According to Arrhenius theory, an acid is a substance that gives __ in water.",o:["OH⁻ ions","H⁺ ions","Electrons","Protons to solvent"],a:1},
-{u:"Unit 4: Acids and Bases",q:"The ionic product of water Kw at 25°C is:",o:["10⁻⁷","10⁻¹⁴","10⁻⁷ × 10⁻⁷","10⁻¹²"],a:1},
+{u:"Unit 1: Atomic Structure",q:"The number of electrons in the outermost shell of an element determines its:",o:["Mass number","Atomic number","Valency","Isotope number"],a:2},
+{u:"Unit 1: Atomic Structure",q:"Hund's rule states that electrons occupy orbitals of same energy:",o:["In pairs first","Singly first with same spin","Randomly","In pairs with opposite spin first"],a:1},
+{u:"Unit 1: Atomic Structure",q:"The mass number of an atom is:",o:["Number of protons","Number of neutrons","Sum of protons and neutrons","Difference of protons and neutrons"],a:2},
+{u:"Unit 1: Atomic Structure",q:"Isotopes have same atomic number but different:",o:["Number of electrons","Number of protons","Mass number","Valency"],a:2},
+{u:"Unit 1: Atomic Structure",q:"The maximum number of electrons in a shell n is:",o:["n²","2n","2n²","n/2"],a:2},
+{u:"Unit 2: Chemical Bonding",q:"Ionic bond is formed by:",o:["Sharing of electrons","Transfer of electrons","Sharing of protons","Transfer of neutrons"],a:1},
+{u:"Unit 2: Chemical Bonding",q:"Covalent bond is formed by:",o:["Transfer of electrons","Sharing of electrons between atoms","Electrostatic attraction","Metallic bonding"],a:1},
+{u:"Unit 2: Chemical Bonding",q:"Which of the following has an ionic bond?",o:["H₂O","CO₂","NaCl","CH₄"],a:2},
+{u:"Unit 2: Chemical Bonding",q:"The bond formed between two atoms when they share two pairs of electrons is a:",o:["Single bond","Double bond","Triple bond","Ionic bond"],a:1},
+{u:"Unit 2: Chemical Bonding",q:"The shape of water molecule (H₂O) is:",o:["Linear","Tetrahedral","V-shaped (bent)","Trigonal planar"],a:2},
+{u:"Unit 2: Chemical Bonding",q:"Which type of bond exists in N₂ molecule?",o:["Single bond","Double bond","Triple bond","Ionic bond"],a:2},
+{u:"Unit 2: Chemical Bonding",q:"Coordinate (dative) covalent bond is formed when:",o:["Both electrons come from one atom","Electrons are shared equally","Electrons are transferred","No electrons are involved"],a:0},
+{u:"Unit 2: Chemical Bonding",q:"Electronegativity difference between two atoms determines the:",o:["Bond length","Bond order","Polarity of bond","Bond energy"],a:2},
+{u:"Unit 3: Solutions",q:"A solution is a:",o:["Heterogeneous mixture","Homogeneous mixture","Pure substance","Compound"],a:1},
+{u:"Unit 3: Solutions",q:"Molarity is defined as:",o:["Moles of solute per litre of solution","Moles of solute per kg of solvent","Grams of solute per litre","Moles per gram"],a:0},
+{u:"Unit 3: Solutions",q:"Normality is defined as:",o:["Moles of solute per litre","Equivalents of solute per litre of solution","Grams per litre","Moles per kg"],a:1},
+{u:"Unit 3: Solutions",q:"Henry's law relates the solubility of a gas to its:",o:["Temperature","Partial pressure","Volume","Density"],a:1},
+{u:"Unit 3: Solutions",q:"Osmotic pressure of a solution depends on:",o:["Temperature only","Concentration only","Both temperature and concentration","Solvent only"],a:2},
+{u:"Unit 3: Solutions",q:"Raoult's law states that the vapour pressure of a solution is __ to the mole fraction of solvent.",o:["Inversely proportional","Directly proportional","Exponentially related","Independent"],a:1},
+{u:"Unit 3: Solutions",q:"Colligative properties depend on:",o:["Nature of solute","Number of solute particles","Mass of solvent","Temperature only"],a:1},
+{u:"Unit 3: Solutions",q:"Elevation in boiling point is a __ property.",o:["Additive","Colligative","Constitutive","None of these"],a:1},
 {u:"Unit 4: Acids and Bases",q:"The pH of a neutral solution at 25°C is:",o:["0","14","7","1"],a:2},
 {u:"Unit 4: Acids and Bases",q:"If pH = 3, the [H⁺] concentration is:",o:["10⁻³ mol/L","10³ mol/L","3 mol/L","0.3 mol/L"],a:0},
 {u:"Unit 4: Acids and Bases",q:"A buffer solution resists change in:",o:["Temperature","Volume","pH","Colour"],a:2},
@@ -393,193 +452,172 @@ var CHE_QUESTIONS = [
 {u:"Unit 10: Environmental Chemistry",q:"Water pollution can be controlled by:",o:["Burning waste","Treating sewage before discharge","Increasing industrial output","Deforestation"],a:1},
 ];
 
-var selectedSubject = null;
-var questions = [];
-var userAnswers = [];
-var currentQ = 0;
-var timerInterval = null;
-var timeLeft = 90 * 60;
-var reviewFilter = 'all';
+var selectedSubject=null,questions=[],userAnswers=[],currentQ=0,timerInterval=null,timeLeft=90*60,reviewFilter='all',paletteOpen=false;
+
+function togglePalette(){
+  paletteOpen=!paletteOpen;
+  document.getElementById('paletteBody').classList.toggle('collapsed',!paletteOpen);
+  var arrow=document.getElementById('paletteArrow');
+  arrow.classList.toggle('open',paletteOpen);
+}
 
 function selectSubject(s){
-  selectedSubject = s;
-  document.getElementById('card-phy').classList.toggle('selected', s==='physics');
-  document.getElementById('card-che').classList.toggle('selected', s==='chemistry');
-  var btn = document.getElementById('startBtn');
-  btn.disabled = false;
-  btn.textContent = 'Start ' + (s==='physics'?'Physics':'Chemistry') + ' Test — 100 Questions';
+  selectedSubject=s;
+  document.getElementById('card-phy').classList.toggle('selected',s==='physics');
+  document.getElementById('card-che').classList.toggle('selected',s==='chemistry');
+  var btn=document.getElementById('startBtn');
+  btn.disabled=false;
+  btn.textContent='Start '+(s==='physics'?'Physics':'Chemistry')+' Test — 100 Questions';
 }
 
 function startExam(){
-  questions = selectedSubject==='physics' ? PHY_QUESTIONS : CHE_QUESTIONS;
-  userAnswers = new Array(questions.length).fill(-1);
-  currentQ = 0;
-  timeLeft = 90 * 60;
+  questions=selectedSubject==='physics'?PHY_QUESTIONS:CHE_QUESTIONS;
+  userAnswers=new Array(questions.length).fill(-1);
+  currentQ=0;timeLeft=90*60;
   showScreen('exam');
-  document.getElementById('examTitle').textContent = (selectedSubject==='physics'?'Physics':'Chemistry') + ' — AP ECET 2026 Mock Test';
-  buildPalette();
-  renderQ();
-  startTimer();
+  document.getElementById('examTitle').textContent=(selectedSubject==='physics'?'⚛️ Physics':'🧪 Chemistry')+' — AP ECET 2026';
+  paletteOpen=false;
+  document.getElementById('paletteBody').classList.add('collapsed');
+  document.getElementById('paletteArrow').classList.remove('open');
+  buildPalette();renderQ();startTimer();
+  window.scrollTo(0,0);
 }
 
 function buildPalette(){
-  var p = document.getElementById('palette');
-  p.innerHTML = '';
+  var p=document.getElementById('palette');p.innerHTML='';
   for(var i=0;i<questions.length;i++){
-    var d = document.createElement('div');
-    d.className = 'pq';
-    d.textContent = i+1;
-    d.setAttribute('data-i', i);
-    d.onclick = (function(idx){return function(){goToQ(idx)}})(i);
+    var d=document.createElement('div');
+    d.className='pq';d.textContent=i+1;d.setAttribute('data-i',i);
+    d.onclick=(function(idx){return function(){goToQ(idx);if(window.innerWidth<=540){paletteOpen=false;document.getElementById('paletteBody').classList.add('collapsed');document.getElementById('paletteArrow').classList.remove('open');}}})(i);
     p.appendChild(d);
   }
   updatePalette();
 }
 
 function updatePalette(){
-  var items = document.querySelectorAll('.pq');
-  items.forEach(function(el){
-    var i = parseInt(el.getAttribute('data-i'));
-    el.className = 'pq';
-    if(userAnswers[i] !== -1) el.classList.add('answered');
-    if(i === currentQ) el.classList.add('current');
+  document.querySelectorAll('.pq').forEach(function(el){
+    var i=parseInt(el.getAttribute('data-i'));
+    el.className='pq';
+    if(userAnswers[i]!==-1)el.classList.add('answered');
+    if(i===currentQ)el.classList.add('current');
   });
+  var ans=userAnswers.filter(function(a){return a!==-1;}).length;
+  document.getElementById('answeredCount').textContent=ans;
 }
 
 function renderQ(){
-  var q = questions[currentQ];
-  document.getElementById('qMeta').textContent = q.u;
-  document.getElementById('qNum').textContent = 'Question ' + (currentQ+1) + ' of ' + questions.length;
-  document.getElementById('qText').textContent = (currentQ+1) + '. ' + q.q;
-  var opts = document.getElementById('options');
-  opts.innerHTML = '';
-  var labels = ['A','B','C','D'];
-  q.o.forEach(function(opt, idx){
-    var d = document.createElement('div');
-    d.className = 'opt' + (userAnswers[currentQ]===idx?' selected':'');
-    d.innerHTML = '<span class="opt-label">'+labels[idx]+'.</span><span>'+opt+'</span>';
-    d.onclick = (function(i){return function(){selectOpt(i)}})(idx);
+  var q=questions[currentQ];
+  document.getElementById('qMeta').textContent=q.u;
+  document.getElementById('qNum').textContent='Question '+(currentQ+1)+' of '+questions.length;
+  document.getElementById('qText').textContent=(currentQ+1)+'. '+q.q;
+  var opts=document.getElementById('options');opts.innerHTML='';
+  ['A','B','C','D'].forEach(function(lbl,idx){
+    var d=document.createElement('div');
+    d.className='opt'+(userAnswers[currentQ]===idx?' selected':'');
+    d.innerHTML='<span class="opt-label">'+lbl+'.</span><span>'+q.o[idx]+'</span>';
+    d.onclick=(function(i){return function(){selectOpt(i);}})(idx);
     opts.appendChild(d);
   });
-  var pct = Math.round(((currentQ+1)/questions.length)*100);
-  document.getElementById('progressBar').style.width = pct + '%';
-  document.getElementById('progressText').textContent = 'Question ' + (currentQ+1) + ' of ' + questions.length + ' — ' + document.querySelectorAll('.pq.answered').length + ' answered';
+  var pct=Math.round(((currentQ+1)/questions.length)*100);
+  document.getElementById('progressBar').style.width=pct+'%';
+  document.getElementById('progressText').textContent=(currentQ+1)+'/'+questions.length;
   updatePalette();
 }
 
-function selectOpt(idx){
-  userAnswers[currentQ] = idx;
-  renderQ();
-}
-
-function goQ(dir){
-  var n = currentQ + dir;
-  if(n>=0 && n<questions.length){currentQ=n; renderQ();}
-}
-function goToQ(i){currentQ=i; renderQ();}
-
-function clearAnswer(){
-  userAnswers[currentQ] = -1;
-  renderQ();
-}
+function selectOpt(idx){userAnswers[currentQ]=idx;renderQ();}
+function goQ(dir){var n=currentQ+dir;if(n>=0&&n<questions.length){currentQ=n;renderQ();window.scrollTo(0,0);}}
+function goToQ(i){currentQ=i;renderQ();window.scrollTo(0,0);}
+function clearAnswer(){userAnswers[currentQ]=-1;renderQ();}
 
 function startTimer(){
   clearInterval(timerInterval);
-  timerInterval = setInterval(function(){
+  timerInterval=setInterval(function(){
     timeLeft--;
-    var m = Math.floor(timeLeft/60);
-    var s = timeLeft%60;
-    var el = document.getElementById('timer');
-    el.textContent = (m<10?'0':'')+m+':'+(s<10?'0':'')+s;
-    el.className = 'timer' + (timeLeft>300?' ok':'');
-    if(timeLeft<=0){clearInterval(timerInterval); submitExam();}
+    var m=Math.floor(timeLeft/60),s=timeLeft%60,el=document.getElementById('timer');
+    el.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+    el.className='timer'+(timeLeft>300?' ok':'');
+    if(timeLeft<=0){clearInterval(timerInterval);submitExam();}
   },1000);
 }
 
 function confirmSubmit(){
-  var answered = userAnswers.filter(function(a){return a!==-1;}).length;
-  var msg = 'You have answered ' + answered + ' of ' + questions.length + ' questions.\nSubmit the test now?';
-  if(confirm(msg)) submitExam();
+  var ans=userAnswers.filter(function(a){return a!==-1;}).length;
+  if(confirm('You have answered '+ans+' of '+questions.length+' questions.\nSubmit the test now?'))submitExam();
 }
 
 function submitExam(){
-  clearInterval(timerInterval);
-  showScreen('result');
-  computeResult();
+  clearInterval(timerInterval);showScreen('result');computeResult();window.scrollTo(0,0);
 }
 
 function computeResult(){
-  var correct=0, wrong=0, skipped=0;
+  var correct=0,wrong=0,skipped=0;
   questions.forEach(function(q,i){
-    if(userAnswers[i]===-1) skipped++;
-    else if(userAnswers[i]===q.a) correct++;
+    if(userAnswers[i]===-1)skipped++;
+    else if(userAnswers[i]===q.a)correct++;
     else wrong++;
   });
-  var pct = Math.round((correct/questions.length)*100);
-  document.getElementById('rCorrect').textContent = correct;
-  document.getElementById('rWrong').textContent = wrong;
-  document.getElementById('rSkip').textContent = skipped;
-  document.getElementById('scoreVal').textContent = pct + '%';
-  document.getElementById('resultTitle').textContent = correct + ' / ' + questions.length + ' Correct';
-  var grade = pct>=75?'Excellent! 🎉':pct>=50?'Good Performance':pct>=35?'Needs Improvement':'Keep Practicing';
-  document.getElementById('resultSub').textContent = grade + ' — ' + selectedSubject.charAt(0).toUpperCase()+selectedSubject.slice(1);
-  var arc = 301.6 * (1 - pct/100);
-  document.getElementById('ringArc').setAttribute('stroke-dashoffset', arc);
-  document.getElementById('ringArc').setAttribute('stroke', pct>=50?'#639922':'#E24B4A');
+  var pct=Math.round((correct/questions.length)*100);
+  document.getElementById('rCorrect').textContent=correct;
+  document.getElementById('rWrong').textContent=wrong;
+  document.getElementById('rSkip').textContent=skipped;
+  document.getElementById('scoreVal').textContent=pct+'%';
+  document.getElementById('resultTitle').textContent=correct+' / '+questions.length+' Correct';
+  var grade=pct>=75?'Excellent! 🎉':pct>=50?'Good Performance 👍':pct>=35?'Needs Improvement 📖':'Keep Practicing 💪';
+  document.getElementById('resultSub').textContent=grade+' — '+(selectedSubject==='physics'?'Physics':'Chemistry');
+  var arc=326.7*(1-pct/100),ring=document.getElementById('ringArc');
+  ring.setAttribute('stroke-dashoffset',arc);
+  ring.setAttribute('stroke',pct>=50?'#639922':'#E24B4A');
+  document.getElementById('ftab-all').textContent='All ('+questions.length+')';
+  document.getElementById('ftab-correct').textContent='✓ Correct ('+correct+')';
+  document.getElementById('ftab-wrong').textContent='✗ Wrong ('+wrong+')';
+  document.getElementById('ftab-skipped').textContent='— Skipped ('+skipped+')';
   renderReview('all');
 }
 
-function filterReview(f, el){
-  reviewFilter = f;
-  document.querySelectorAll('.ftab').forEach(function(t){t.classList.remove('active')});
-  el.classList.add('active');
-  renderReview(f);
+function filterReview(f,el){
+  reviewFilter=f;
+  document.querySelectorAll('.ftab').forEach(function(t){t.classList.remove('active');});
+  el.classList.add('active');renderReview(f);
 }
 
 function renderReview(f){
-  var list = document.getElementById('reviewList');
-  list.innerHTML = '';
-  var labels = ['A','B','C','D'];
+  var list=document.getElementById('reviewList');list.innerHTML='';
+  var labels=['A','B','C','D'];
   questions.forEach(function(q,i){
-    var ua = userAnswers[i];
-    var status = ua===-1?'skipped':(ua===q.a?'correct':'wrong');
-    if(f!=='all' && f!==status) return;
-    var div = document.createElement('div');
-    div.className = 'review-q';
-    var header = '<div class="rq-num">'+(i+1)+'. '+q.u+'</div><div class="rq-text">'+q.q+'</div>';
-    var opts = '';
+    var ua=userAnswers[i],status=ua===-1?'skipped':(ua===q.a?'correct':'wrong');
+    if(f!=='all'&&f!==status)return;
+    var div=document.createElement('div');div.className='review-q';
+    var header='<div class="rq-num">'+(i+1)+'. '+q.u+'</div><div class="rq-text">'+q.q+'</div>';
+    var opts='';
     q.o.forEach(function(opt,idx){
-      var cls = '';
-      if(idx===q.a) cls = (ua===idx?'correct':'missed');
-      else if(idx===ua && ua!==q.a) cls = 'wrong';
+      var cls='';
+      if(idx===q.a)cls=(ua===idx?'correct':'missed');
+      else if(idx===ua&&ua!==q.a)cls='wrong';
       if(cls){
-        var icon = cls==='correct'?'✓':cls==='wrong'?'✗':'✓';
-        opts += '<div class="review-opt '+cls+'"><span class="opt-icon">'+icon+'</span><span>'+labels[idx]+'. '+opt+'</span></div>';
-      } else {
-        opts += '<div class="review-opt" style="color:var(--color-text-secondary,#666);font-size:13px;padding:6px 10px;"><span style="min-width:16px;font-weight:500;">'+labels[idx]+'.</span><span>'+opt+'</span></div>';
+        var icon=cls==='correct'?'✓':cls==='wrong'?'✗':'✓';
+        opts+='<div class="review-opt '+cls+'"><span class="opt-icon">'+icon+'</span><span>'+labels[idx]+'. '+opt+'</span></div>';
+      }else{
+        opts+='<div class="review-opt" style="color:#888;font-size:13px;padding:6px 10px;"><span style="min-width:16px;font-weight:600;">'+labels[idx]+'.</span><span>'+opt+'</span></div>';
       }
     });
-    if(ua===-1) opts += '<div style="font-size:12px;color:#854F0B;padding:4px 0;">Not attempted</div>';
-    div.innerHTML = header + opts;
-    list.appendChild(div);
+    if(ua===-1)opts+='<div style="font-size:12px;color:#854F0B;padding:4px 0;font-weight:500;">Not attempted</div>';
+    div.innerHTML=header+opts;list.appendChild(div);
   });
 }
 
-function retryExam(){
-  startExam();
-}
+function retryExam(){startExam();}
 
 function goHome(){
   showScreen('home');
-  document.getElementById('startBtn').disabled = true;
-  document.getElementById('startBtn').textContent = 'Select a subject to begin';
+  document.getElementById('startBtn').disabled=true;
+  document.getElementById('startBtn').textContent='Select a subject to begin';
   document.getElementById('card-phy').classList.remove('selected');
   document.getElementById('card-che').classList.remove('selected');
-  selectedSubject = null;
+  selectedSubject=null;window.scrollTo(0,0);
 }
 
 function showScreen(id){
-  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
   document.getElementById(id).classList.add('active');
 }
 </script>
