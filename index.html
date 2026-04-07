@@ -1,0 +1,587 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans,sans-serif);background:var(--color-background-tertiary,#f5f5f5);color:var(--color-text-primary,#111);min-height:100vh}
+#app{max-width:900px;margin:0 auto;padding:16px}
+.screen{display:none}.screen.active{display:block}
+
+/* HOME */
+.home-header{background:var(--color-background-primary,#fff);border:0.5px solid var(--color-border-tertiary,#e0e0e0);border-radius:12px;padding:28px;text-align:center;margin-bottom:16px}
+.home-header h1{font-size:22px;font-weight:500;color:var(--color-text-primary,#111);margin-bottom:6px}
+.home-header p{font-size:14px;color:var(--color-text-secondary,#666)}
+.subject-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.subject-card{background:var(--color-background-primary,#fff);border:0.5px solid var(--color-border-tertiary,#e0e0e0);border-radius:12px;padding:20px;cursor:pointer;transition:border-color 0.15s}
+.subject-card:hover{border-color:var(--color-border-primary,#aaa)}
+.subject-card.selected{border:2px solid #378ADD;background:var(--color-background-info,#e6f1fb)}
+.subject-card h2{font-size:16px;font-weight:500;margin-bottom:6px}
+.subject-card p{font-size:13px;color:var(--color-text-secondary,#666)}
+.badge{display:inline-block;font-size:11px;padding:3px 8px;border-radius:6px;margin-top:8px;font-weight:500}
+.badge-blue{background:#B5D4F4;color:#0C447C}
+.badge-green{background:#C0DD97;color:#3B6D11}
+.units-list{font-size:12px;color:var(--color-text-secondary,#666);margin-top:8px;line-height:1.6}
+.start-btn{width:100%;padding:14px;background:#378ADD;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:500;cursor:pointer;margin-top:8px}
+.start-btn:hover{background:#185FA5}
+.start-btn:disabled{background:#B5D4F4;cursor:not-allowed}
+.info-bar{display:flex;gap:12px;margin-bottom:16px}
+.info-card{flex:1;background:var(--color-background-secondary,#f8f8f8);border-radius:8px;padding:12px;text-align:center}
+.info-card .num{font-size:20px;font-weight:500}
+.info-card .lbl{font-size:12px;color:var(--color-text-secondary,#666);margin-top:2px}
+
+/* EXAM */
+.exam-header{background:var(--color-background-primary,#fff);border:0.5px solid var(--color-border-tertiary,#e0e0e0);border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.exam-title{font-size:15px;font-weight:500;flex:1}
+.timer{font-size:14px;font-weight:500;color:#E24B4A;background:#FCEBEB;padding:5px 12px;border-radius:6px;min-width:70px;text-align:center}
+.timer.ok{color:#3B6D11;background:#EAF3DE}
+.progress-bar-wrap{width:100%;height:6px;background:var(--color-background-secondary,#eee);border-radius:3px;margin-top:8px}
+.progress-bar{height:6px;background:#378ADD;border-radius:3px;transition:width 0.3s}
+.progress-text{font-size:12px;color:var(--color-text-secondary,#666);margin-top:4px}
+
+.question-panel{background:var(--color-background-primary,#fff);border:0.5px solid var(--color-border-tertiary,#e0e0e0);border-radius:12px;padding:20px;margin-bottom:12px}
+.q-meta{font-size:12px;color:var(--color-text-secondary,#666);margin-bottom:8px}
+.q-num{font-size:13px;font-weight:500;color:#378ADD;margin-bottom:6px}
+.q-text{font-size:15px;line-height:1.6;margin-bottom:16px}
+.options{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border:0.5px solid var(--color-border-tertiary,#e0e0e0);border-radius:8px;cursor:pointer;transition:all 0.12s;font-size:14px;line-height:1.5}
+.opt:hover{border-color:#378ADD;background:#E6F1FB}
+.opt.selected{border-color:#378ADD;background:#E6F1FB}
+.opt-label{font-weight:500;min-width:18px;color:#378ADD}
+
+.nav-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nav-btn{padding:8px 16px;border:0.5px solid var(--color-border-secondary,#ccc);border-radius:8px;background:var(--color-background-primary,#fff);cursor:pointer;font-size:13px;transition:all 0.12s}
+.nav-btn:hover{background:var(--color-background-secondary,#f0f0f0)}
+.nav-btn.primary{background:#378ADD;color:#fff;border-color:#378ADD}
+.nav-btn.primary:hover{background:#185FA5}
+.nav-btn.danger{background:#E24B4A;color:#fff;border-color:#E24B4A}
+
+.palette-wrap{background:var(--color-background-primary,#fff);border:0.5px solid var(--color-border-tertiary,#e0e0e0);border-radius:12px;padding:14px;margin-bottom:12px}
+.palette-title{font-size:12px;color:var(--color-text-secondary,#666);margin-bottom:8px}
+.palette{display:flex;flex-wrap:wrap;gap:5px}
+.pq{width:30px;height:30px;border-radius:6px;border:0.5px solid var(--color-border-tertiary,#ccc);background:var(--color-background-secondary,#f5f5f5);font-size:11px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.12s}
+.pq:hover{border-color:#378ADD}
+.pq.answered{background:#C0DD97;color:#27500A;border-color:#639922}
+.pq.current{border:2px solid #378ADD;background:#E6F1FB}
+
+/* RESULT */
+.result-header{background:var(--color-background-primary,#fff);border:0.5px solid var(--color-border-tertiary,#e0e0e0);border-radius:12px;padding:24px;text-align:center;margin-bottom:16px}
+.score-ring{width:110px;height:110px;margin:0 auto 16px;position:relative}
+.score-ring svg{width:110px;height:110px}
+.score-val{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:22px;font-weight:500;color:var(--color-text-primary,#111)}
+.score-label{font-size:13px;color:var(--color-text-secondary,#666)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.stat-box{background:var(--color-background-primary,#fff);border:0.5px solid var(--color-border-tertiary,#e0e0e0);border-radius:8px;padding:12px;text-align:center}
+.stat-box .n{font-size:20px;font-weight:500}
+.stat-box .l{font-size:12px;color:var(--color-text-secondary,#666);margin-top:2px}
+.correct-n{color:#3B6D11}
+.wrong-n{color:#A32D2D}
+.skip-n{color:#854F0B}
+.total-n{color:#185FA5}
+
+.review-section{background:var(--color-background-primary,#fff);border:0.5px solid var(--color-border-tertiary,#e0e0e0);border-radius:12px;padding:18px;margin-bottom:16px}
+.review-section h3{font-size:15px;font-weight:500;margin-bottom:14px}
+.review-q{padding:14px;border:0.5px solid var(--color-border-tertiary,#e0e0e0);border-radius:8px;margin-bottom:10px}
+.review-q .rq-num{font-size:12px;color:var(--color-text-secondary,#666);margin-bottom:4px}
+.review-q .rq-text{font-size:14px;line-height:1.5;margin-bottom:10px}
+.review-opt{font-size:13px;padding:6px 10px;border-radius:6px;margin-bottom:4px;display:flex;gap:8px;align-items:flex-start}
+.review-opt.correct{background:#EAF3DE;color:#27500A}
+.review-opt.wrong{background:#FCEBEB;color:#791F1F}
+.review-opt.missed{background:#EAF3DE;color:#27500A}
+.opt-icon{font-weight:500;min-width:16px}
+.filter-tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.ftab{padding:6px 12px;border:0.5px solid var(--color-border-secondary,#ccc);border-radius:6px;font-size:12px;cursor:pointer;background:var(--color-background-primary,#fff);transition:all 0.12s}
+.ftab.active{background:#378ADD;color:#fff;border-color:#378ADD}
+.retry-btn{width:100%;padding:12px;background:#378ADD;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;margin-bottom:8px}
+.retry-btn:hover{background:#185FA5}
+.home-btn{width:100%;padding:12px;background:var(--color-background-primary,#fff);color:var(--color-text-primary,#111);border:0.5px solid var(--color-border-secondary,#ccc);border-radius:8px;font-size:14px;cursor:pointer}
+
+@media(max-width:540px){
+.subject-cards{grid-template-columns:1fr}
+.stats-grid{grid-template-columns:repeat(2,1fr)}
+.exam-header{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- HOME SCREEN -->
+<div id="home" class="screen active">
+<div class="home-header">
+<h1>AP ECET 2026 — Mock Test Portal</h1>
+<p>Diploma Holders in Engineering &nbsp;|&nbsp; Based on Official Syllabus</p>
+</div>
+<div class="subject-cards">
+<div class="subject-card" id="card-phy" onclick="selectSubject('physics')">
+<h2>Physics</h2>
+<div class="badge badge-blue">100 Questions</div>
+<div class="units-list">
+Unit 1: Units &amp; Dimensions<br>
+Unit 2: Elements of Vectors<br>
+Unit 3: Kinematics<br>
+Unit 4: Work, Power &amp; Energy<br>
+Unit 5: Acoustics<br>
+Unit 6: Heat<br>
+Unit 7: Modern Physics
+</div>
+</div>
+<div class="subject-card" id="card-che" onclick="selectSubject('chemistry')">
+<h2>Chemistry</h2>
+<div class="badge badge-green">100 Questions</div>
+<div class="units-list">
+Unit 1: Atomic Structure<br>
+Unit 2: Chemical Bonding<br>
+Unit 3: Solutions<br>
+Unit 4: Acids &amp; Bases<br>
+Unit 5: Electrochemistry<br>
+Unit 6: Water Technology<br>
+Unit 7: Corrosion<br>
+Unit 8: Polymers<br>
+Unit 9: Fuels<br>
+Unit 10: Environmental Chemistry
+</div>
+</div>
+</div>
+<div class="info-bar">
+<div class="info-card"><div class="num">100</div><div class="lbl">Questions</div></div>
+<div class="info-card"><div class="num">90</div><div class="lbl">Minutes</div></div>
+<div class="info-card"><div class="num">1</div><div class="lbl">Mark each</div></div>
+<div class="info-card"><div class="num">0</div><div class="lbl">Negative</div></div>
+</div>
+<button class="start-btn" id="startBtn" onclick="startExam()" disabled>Select a subject to begin</button>
+</div>
+
+<!-- EXAM SCREEN -->
+<div id="exam" class="screen">
+<div class="exam-header">
+<span class="exam-title" id="examTitle">Physics Test</span>
+<span class="timer" id="timer">90:00</span>
+<div style="width:100%">
+<div class="progress-bar-wrap"><div class="progress-bar" id="progressBar" style="width:1%"></div></div>
+<div class="progress-text" id="progressText">Question 1 of 100</div>
+</div>
+</div>
+<div class="palette-wrap">
+<div class="palette-title">Question navigator — click to jump</div>
+<div class="palette" id="palette"></div>
+</div>
+<div class="question-panel">
+<div class="q-meta" id="qMeta">Unit 1 · Units &amp; Dimensions</div>
+<div class="q-num" id="qNum">Question 1</div>
+<div class="q-text" id="qText"></div>
+<div class="options" id="options"></div>
+</div>
+<div class="nav-bar">
+<button class="nav-btn" onclick="goQ(-1)">&#8592; Prev</button>
+<button class="nav-btn" onclick="goQ(1)">Next &#8594;</button>
+<button class="nav-btn" onclick="clearAnswer()" style="margin-left:auto">Clear</button>
+<button class="nav-btn danger" onclick="confirmSubmit()">Submit Test</button>
+</div>
+</div>
+
+<!-- RESULT SCREEN -->
+<div id="result" class="screen">
+<div class="result-header">
+<div class="score-ring">
+<svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="48" fill="none" stroke="var(--color-border-tertiary,#eee)" stroke-width="10"/><circle cx="55" cy="55" r="48" fill="none" stroke="#378ADD" stroke-width="10" stroke-dasharray="301.6" stroke-dashoffset="301.6" id="ringArc" stroke-linecap="round" transform="rotate(-90 55 55)"/></svg>
+<div class="score-val" id="scoreVal">0%</div>
+</div>
+<div id="resultTitle" style="font-size:16px;font-weight:500;margin-bottom:4px"></div>
+<div id="resultSub" style="font-size:13px;color:var(--color-text-secondary,#666)"></div>
+</div>
+<div class="stats-grid">
+<div class="stat-box"><div class="n correct-n" id="rCorrect">0</div><div class="l">Correct</div></div>
+<div class="stat-box"><div class="n wrong-n" id="rWrong">0</div><div class="l">Wrong</div></div>
+<div class="stat-box"><div class="n skip-n" id="rSkip">0</div><div class="l">Skipped</div></div>
+<div class="stat-box"><div class="n total-n">100</div><div class="l">Total</div></div>
+</div>
+<button class="retry-btn" onclick="retryExam()">Retry Same Subject</button>
+<button class="home-btn" onclick="goHome()">Back to Home</button>
+<div class="review-section" style="margin-top:16px">
+<h3>Answer Review</h3>
+<div class="filter-tabs">
+<div class="ftab active" onclick="filterReview('all',this)">All (100)</div>
+<div class="ftab" onclick="filterReview('correct',this)">Correct</div>
+<div class="ftab" onclick="filterReview('wrong',this)">Wrong</div>
+<div class="ftab" onclick="filterReview('skipped',this)">Skipped</div>
+</div>
+<div id="reviewList"></div>
+</div>
+</div>
+</div>
+
+<script>
+var PHY_QUESTIONS = [
+{u:"Unit 1: Units & Dimensions",q:"Which of the following is a fundamental physical quantity?",o:["Force","Velocity","Mass","Pressure"],a:2},
+{u:"Unit 1: Units & Dimensions",q:"The SI unit of electric current is:",o:["Volt","Ohm","Ampere","Watt"],a:2},
+{u:"Unit 1: Units & Dimensions",q:"Which of the following is a derived unit?",o:["Kilogram","Second","Metre","Newton"],a:3},
+{u:"Unit 1: Units & Dimensions",q:"The dimensional formula for velocity is:",o:["[MLT⁻¹]","[LT⁻¹]","[ML²T⁻¹]","[LT]"],a:1},
+{u:"Unit 1: Units & Dimensions",q:"1 nanometre equals:",o:["10⁻⁶ m","10⁻⁹ m","10⁻¹² m","10⁻³ m"],a:1},
+{u:"Unit 1: Units & Dimensions",q:"The SI unit of luminous intensity is:",o:["Lumen","Candela","Lux","Watt"],a:1},
+{u:"Unit 1: Units & Dimensions",q:"Dimensional formula of pressure is:",o:["[ML⁻¹T⁻²]","[MLT⁻²]","[ML²T⁻²]","[M⁰LT⁻²]"],a:0},
+{u:"Unit 1: Units & Dimensions",q:"Which quantity has the dimension [ML²T⁻²]?",o:["Power","Force","Energy","Pressure"],a:2},
+{u:"Unit 1: Units & Dimensions",q:"The prefix 'mega' stands for:",o:["10³","10⁶","10⁹","10¹²"],a:1},
+{u:"Unit 1: Units & Dimensions",q:"Which of the following pairs has the same dimensional formula?",o:["Work and Power","Force and Pressure","Work and Torque","Momentum and Force"],a:2},
+{u:"Unit 2: Elements of Vectors",q:"Which of the following is a scalar quantity?",o:["Displacement","Velocity","Speed","Force"],a:2},
+{u:"Unit 2: Elements of Vectors",q:"Which of the following is a vector quantity?",o:["Mass","Temperature","Electric charge","Displacement"],a:3},
+{u:"Unit 2: Elements of Vectors",q:"The resultant of two forces 3N and 4N acting at right angles is:",o:["7 N","1 N","5 N","12 N"],a:2},
+{u:"Unit 2: Elements of Vectors",q:"Triangle law of vector addition states that when two vectors are represented as two sides of a triangle taken in order, the third side represents the:",o:["Sum of magnitudes","Resultant in opposite direction","Resultant in same order direction","Difference of vectors"],a:2},
+{u:"Unit 2: Elements of Vectors",q:"Two equal forces P act at a point. The angle between them is 60°. The resultant is:",o:["P","√2 P","√3 P","2P"],a:2},
+{u:"Unit 2: Elements of Vectors",q:"When two vectors are added, the maximum resultant occurs when the angle between them is:",o:["90°","180°","0°","60°"],a:2},
+{u:"Unit 2: Elements of Vectors",q:"The parallelogram law of vector addition gives the resultant of two vectors acting at a point. If both vectors are equal in magnitude and perpendicular, the resultant makes an angle of __ with either vector.",o:["30°","45°","60°","90°"],a:1},
+{u:"Unit 2: Elements of Vectors",q:"A unit vector has magnitude:",o:["Zero","One","Depends on direction","Infinity"],a:1},
+{u:"Unit 2: Elements of Vectors",q:"Which of the following represents a null vector?",o:["A⃗ + B⃗ when A=B and same direction","A⃗ - A⃗","A⃗ × 0","Both B and C"],a:3},
+{u:"Unit 2: Elements of Vectors",q:"The angle between a vector and its negative vector is:",o:["0°","90°","180°","360°"],a:2},
+{u:"Unit 2: Elements of Vectors",q:"Which of the following is true about scalar quantities?",o:["They have direction","They obey vector laws","They are completely described by magnitude only","They can be negative only"],a:2},
+{u:"Unit 2: Elements of Vectors",q:"If A⃗ = 3i + 4j, the magnitude of A⃗ is:",o:["3","4","5","7"],a:2},
+{u:"Unit 2: Elements of Vectors",q:"Two vectors of magnitudes 5N and 12N act at right angles. Their resultant is:",o:["7 N","17 N","13 N","60 N"],a:2},
+{u:"Unit 2: Elements of Vectors",q:"The minimum value of the resultant of two forces of magnitudes P and Q (P > Q) is:",o:["P+Q","P-Q","PQ","P/Q"],a:1},
+{u:"Unit 3: Kinematics",q:"The acceleration due to gravity on the surface of Earth is approximately:",o:["9.0 m/s²","9.8 m/s²","10.8 m/s²","8.9 m/s²"],a:1},
+{u:"Unit 3: Kinematics",q:"A body is dropped from rest. The distance fallen in the first second is (g = 10 m/s²):",o:["5 m","10 m","20 m","15 m"],a:0},
+{u:"Unit 3: Kinematics",q:"A ball is thrown vertically upward with velocity 20 m/s. The maximum height reached is (g = 10 m/s²):",o:["10 m","20 m","40 m","5 m"],a:1},
+{u:"Unit 3: Kinematics",q:"The value of g is maximum at:",o:["Equator","Poles","Centre of Earth","Top of a mountain"],a:1},
+{u:"Unit 3: Kinematics",q:"A freely falling body has acceleration:",o:["Zero","Variable","Constant downward","Constant upward"],a:2},
+{u:"Unit 3: Kinematics",q:"A body falls freely from rest. Its velocity after 3 seconds (g = 10 m/s²) is:",o:["10 m/s","20 m/s","30 m/s","40 m/s"],a:2},
+{u:"Unit 3: Kinematics",q:"The time taken by a body thrown vertically up with 30 m/s to return to same level (g=10 m/s²) is:",o:["3 s","6 s","9 s","12 s"],a:1},
+{u:"Unit 3: Kinematics",q:"The acceleration due to gravity is least at:",o:["Poles","Sea level","Equator","Mountain base"],a:2},
+{u:"Unit 4: Work, Power and Energy",q:"The SI unit of work is:",o:["Watt","Newton","Joule","Pascal"],a:2},
+{u:"Unit 4: Work, Power and Energy",q:"Work done when force and displacement are perpendicular is:",o:["Maximum","Minimum","Zero","Negative"],a:2},
+{u:"Unit 4: Work, Power and Energy",q:"The SI unit of power is:",o:["Joule","Newton","Watt","Joule/metre"],a:2},
+{u:"Unit 4: Work, Power and Energy",q:"Kinetic energy of a body of mass m moving with velocity v is:",o:["mv","mv²","½mv²","2mv²"],a:2},
+{u:"Unit 4: Work, Power and Energy",q:"When a body is raised to height h, the potential energy gained is:",o:["mh","mg","mgh","mgh²"],a:2},
+{u:"Unit 4: Work, Power and Energy",q:"The law of conservation of energy states that:",o:["Energy can be destroyed","Energy can be created","Total energy remains constant","Kinetic energy is always conserved"],a:2},
+{u:"Unit 4: Work, Power and Energy",q:"A body of mass 2 kg moving at 4 m/s has kinetic energy:",o:["8 J","16 J","4 J","32 J"],a:1},
+{u:"Unit 4: Work, Power and Energy",q:"One horsepower equals approximately:",o:["746 W","1000 W","500 W","250 W"],a:0},
+{u:"Unit 4: Work, Power and Energy",q:"When a spring is compressed, the energy stored is:",o:["Kinetic","Potential","Thermal","Radiant"],a:1},
+{u:"Unit 4: Work, Power and Energy",q:"Power is defined as:",o:["Work × Time","Work / Time","Force × Velocity only","Both B and C"],a:3},
+{u:"Unit 4: Work, Power and Energy",q:"A body at the top of a frictionless ramp has maximum:",o:["Kinetic energy","Both equal","Potential energy","Neither"],a:2},
+{u:"Unit 5: Acoustics",q:"Sound cannot travel through:",o:["Water","Steel","Vacuum","Air"],a:2},
+{u:"Unit 5: Acoustics",q:"The phenomenon of beats is produced by the superposition of two waves of:",o:["Same frequency","Different amplitudes only","Slightly different frequencies","Very different frequencies"],a:2},
+{u:"Unit 5: Acoustics",q:"The Doppler effect in sound is the change in:",o:["Speed","Amplitude","Apparent frequency","Wavelength"],a:2},
+{u:"Unit 5: Acoustics",q:"Echo is produced due to:",o:["Refraction of sound","Absorption of sound","Reflection of sound","Diffraction of sound"],a:2},
+{u:"Unit 5: Acoustics",q:"Reverberation is:",o:["Reflection of sound from a single surface","Persistence of sound due to multiple reflections","Absorption of sound","Echo of sound"],a:1},
+{u:"Unit 5: Acoustics",q:"Sabine's formula gives the:",o:["Speed of sound","Reverberation time","Frequency of sound","Amplitude of waves"],a:1},
+{u:"Unit 5: Acoustics",q:"Noise pollution is caused by sound above __ decibels (harmful threshold):",o:["40 dB","60 dB","80 dB","20 dB"],a:2},
+{u:"Unit 5: Acoustics",q:"When a sound source moves towards an observer, the apparent frequency:",o:["Decreases","Remains same","Increases","Becomes zero"],a:2},
+{u:"Unit 5: Acoustics",q:"The number of beats per second is equal to the:",o:["Sum of two frequencies","Product of two frequencies","Difference of two frequencies","Average of two frequencies"],a:2},
+{u:"Unit 5: Acoustics",q:"Musical sound differs from noise in that it has:",o:["Higher amplitude","Regular periodic vibrations","Irregular vibrations","Higher frequency"],a:1},
+{u:"Unit 5: Acoustics",q:"The reverberation time of a hall depends on:",o:["Volume only","Absorption only","Both volume and absorption","Temperature only"],a:2},
+{u:"Unit 5: Acoustics",q:"Which of the following is a method to control noise pollution?",o:["Increase traffic speed","Use sound absorbing materials","Remove all buildings","Increase machine speed"],a:1},
+{u:"Unit 5: Acoustics",q:"When a source of sound moves away from a stationary observer, the frequency heard is:",o:["Equal to actual","Higher than actual","Lower than actual","Zero"],a:2},
+{u:"Unit 5: Acoustics",q:"For good acoustics in an auditorium, reverberation time should be:",o:["Zero","Very high","Too low","Optimum (about 1-2 s)"],a:3},
+{u:"Unit 5: Acoustics",q:"Ultrasonic waves have frequency:",o:["Below 20 Hz","Between 20 Hz and 20 kHz","Above 20 kHz","Exactly 20 Hz"],a:2},
+{u:"Unit 6: Heat",q:"Boyle's law states that at constant temperature, pressure of a gas is __ to its volume.",o:["Directly proportional","Inversely proportional","Equal","Independent"],a:1},
+{u:"Unit 6: Heat",q:"The absolute zero of temperature is:",o:["0°C","−100°C","−273°C","−373°C"],a:2},
+{u:"Unit 6: Heat",q:"The ideal gas equation is:",o:["PV = nR","PV = nRT","P = nRT/V²","PV = RT"],a:1},
+{u:"Unit 6: Heat",q:"The universal gas constant R has value approximately:",o:["8.314 J/mol·K","1.38 J/mol·K","6.023 J/mol·K","0.082 J/mol·K"],a:0},
+{u:"Unit 6: Heat",q:"Charles' law states that at constant pressure, volume of a gas is __ to absolute temperature.",o:["Inversely proportional","Independent","Directly proportional","Exponentially related"],a:2},
+{u:"Unit 6: Heat",q:"When temperature of a gas in a closed container increases, its pressure:",o:["Decreases","Stays same","Increases","Becomes zero"],a:2},
+{u:"Unit 6: Heat",q:"Conversion of 27°C to Kelvin:",o:["246 K","300 K","273 K","327 K"],a:1},
+{u:"Unit 6: Heat",q:"At constant pressure, a gas occupies 2 L at 300 K. Its volume at 600 K is:",o:["1 L","2 L","4 L","3 L"],a:2},
+{u:"Unit 6: Heat",q:"The SI unit of the universal gas constant R is:",o:["J/K","J·mol/K","J/(mol·K)","Pa·L/mol"],a:2},
+{u:"Unit 6: Heat",q:"At absolute zero, the kinetic energy of gas molecules is:",o:["Maximum","Minimum (zero)","Average","Unpredictable"],a:1},
+{u:"Unit 6: Heat",q:"Boyle's law is applicable at:",o:["Constant volume","Constant temperature","Constant pressure","All conditions"],a:1},
+{u:"Unit 6: Heat",q:"A gas at 1 atm and 2 L is compressed to 1 L at same temperature. New pressure is:",o:["0.5 atm","1 atm","2 atm","4 atm"],a:2},
+{u:"Unit 6: Heat",q:"Which law combines Boyle's and Charles' laws?",o:["Ideal gas law","Newton's law","Dalton's law","Gay-Lussac's law"],a:0},
+{u:"Unit 6: Heat",q:"The absolute scale of temperature was proposed by:",o:["Celsius","Fahrenheit","Kelvin","Boyle"],a:2},
+{u:"Unit 6: Heat",q:"At constant volume, pressure of a gas is directly proportional to its absolute temperature. This is:",o:["Boyle's law","Charles' law","Gay-Lussac's law","Ideal gas law"],a:2},
+{u:"Unit 7: Modern Physics",q:"Photoelectric effect was explained by:",o:["Newton","Maxwell","Einstein","Bohr"],a:2},
+{u:"Unit 7: Modern Physics",q:"In photoelectric effect, photoelectrons are emitted when light of frequency greater than __ is used.",o:["Critical frequency","Threshold frequency","Wave frequency","Resonant frequency"],a:1},
+{u:"Unit 7: Modern Physics",q:"The critical angle is defined as the angle of incidence for which the angle of refraction is:",o:["0°","45°","90°","180°"],a:2},
+{u:"Unit 7: Modern Physics",q:"Total internal reflection occurs when light travels from:",o:["Rarer to denser medium","Denser to rarer medium at angle greater than critical angle","Any medium at any angle","Vacuum to glass"],a:1},
+{u:"Unit 7: Modern Physics",q:"Optical fibres work on the principle of:",o:["Refraction","Dispersion","Total internal reflection","Diffraction"],a:2},
+{u:"Unit 7: Modern Physics",q:"Superconductivity is the phenomenon in which resistance of a material becomes __ at very low temperature.",o:["Infinite","Very high","Zero","Constant"],a:2},
+{u:"Unit 7: Modern Physics",q:"An application of photoelectric effect is:",o:["Electric motor","Photocell (LDR)","Battery","Capacitor"],a:1},
+{u:"Unit 7: Modern Physics",q:"The energy of a photon is given by E = hν. Here h is:",o:["Hubble's constant","Planck's constant","Boltzmann's constant","Gas constant"],a:1},
+{u:"Unit 7: Modern Physics",q:"In an optical fibre, which type uses a single path for light?",o:["Step-index multimode","Graded-index multimode","Single-mode","All types"],a:2},
+{u:"Unit 7: Modern Physics",q:"The kinetic energy of emitted photoelectrons increases with increase in:",o:["Intensity of light","Frequency of light","Wavelength of light","Angle of incidence"],a:1},
+{u:"Unit 7: Modern Physics",q:"If velocity of light in medium 1 is v₁ and in medium 2 is v₂, critical angle C is:",o:["sin⁻¹(v₁/v₂)","sin⁻¹(v₂/v₁)","cos⁻¹(v₁/v₂)","tan⁻¹(v₂/v₁)"],a:1},
+{u:"Unit 7: Modern Physics",q:"Optical fibre is used in:",o:["High-speed communication","Sound recording","Nuclear reactors","Electric motors"],a:0},
+{u:"Unit 7: Modern Physics",q:"A superconductor expels all magnetic fields from its interior. This is called the:",o:["Hall effect","Photoelectric effect","Meissner effect","Compton effect"],a:2},
+{u:"Unit 7: Modern Physics",q:"The stopping potential in photoelectric effect depends on:",o:["Intensity only","Frequency of incident light","Both intensity and frequency","Neither"],a:1},
+];
+
+var CHE_QUESTIONS = [
+{u:"Unit 1: Atomic Structure",q:"The fundamental particles of an atom are:",o:["Proton, Neutron, Electron","Proton, Neutron, Positron","Electron, Positron, Neutrino","Quark, Lepton, Boson"],a:0},
+{u:"Unit 1: Atomic Structure",q:"According to Bohr's theory, electrons revolve in orbits without:",o:["Gaining energy","Radiating energy","Losing or gaining energy","Moving"],a:1},
+{u:"Unit 1: Atomic Structure",q:"The quantum number that describes the shape of an orbital is:",o:["Principal quantum number n","Azimuthal quantum number l","Magnetic quantum number m","Spin quantum number s"],a:1},
+{u:"Unit 1: Atomic Structure",q:"Pauli's exclusion principle states that no two electrons in an atom can have:",o:["Same spin","Same orbital","All four quantum numbers same","Same energy"],a:2},
+{u:"Unit 1: Atomic Structure",q:"Aufbau principle states that electrons are filled in orbitals in order of:",o:["Decreasing energy","Increasing energy","Random order","Decreasing size"],a:1},
+{u:"Unit 1: Atomic Structure",q:"The electronic configuration of Sodium (Na, atomic number 11) is:",o:["2,8,1","2,8,2","2,9","2,6,3"],a:0},
+{u:"Unit 1: Atomic Structure",q:"The shape of s-orbital is:",o:["Dumbbell","Double dumbbell","Spherical","Planar"],a:2},
+{u:"Unit 1: Atomic Structure",q:"Hund's rule states that electrons in orbitals of same energy are filled with:",o:["Maximum pairing first","Maximum unpaired electrons first","Any order","Minimum spins"],a:1},
+{u:"Unit 1: Atomic Structure",q:"The maximum number of electrons in the M shell (n=3) is:",o:["2","8","18","32"],a:2},
+{u:"Unit 1: Atomic Structure",q:"The shape of p-orbital is:",o:["Spherical","Dumbbell","Double dumbbell","Tetrahedral"],a:1},
+{u:"Unit 1: Atomic Structure",q:"Electronic configuration of Calcium (atomic number 20) is:",o:["2,8,8,2","2,8,10","2,10,8","2,8,6,4"],a:0},
+{u:"Unit 1: Atomic Structure",q:"The spin quantum number can have values:",o:["0 and 1","+1/2 and −1/2","1 and 2","-1 and +1"],a:1},
+{u:"Unit 1: Atomic Structure",q:"Which quantum number determines the energy of an electron in a hydrogen atom?",o:["Azimuthal","Magnetic","Spin","Principal"],a:3},
+{u:"Unit 2: Chemical Bonding",q:"Ionic bond is formed by:",o:["Sharing of electrons","Transfer of electrons","Sharing of protons","Attraction of nuclei"],a:1},
+{u:"Unit 2: Chemical Bonding",q:"NaCl is an example of:",o:["Covalent bond","Ionic bond","Metallic bond","Hydrogen bond"],a:1},
+{u:"Unit 2: Chemical Bonding",q:"H₂ molecule is formed by:",o:["Ionic bonding","Transfer of electrons","Covalent bonding (sharing)","Metallic bonding"],a:2},
+{u:"Unit 2: Chemical Bonding",q:"Ionic compounds generally have:",o:["Low melting points","High melting points","Volatile nature","Poor conductivity in solution"],a:1},
+{u:"Unit 2: Chemical Bonding",q:"Covalent compounds are generally:",o:["Good conductors of electricity","Soluble in water only","Poor conductors of electricity","Ionic in nature"],a:2},
+{u:"Unit 2: Chemical Bonding",q:"N₂ molecule contains a:",o:["Single bond","Double bond","Triple bond","Ionic bond"],a:2},
+{u:"Unit 2: Chemical Bonding",q:"Which of the following is a covalent compound?",o:["NaCl","KCl","H₂O","MgO"],a:2},
+{u:"Unit 2: Chemical Bonding",q:"The bond formed between Na⁺ and Cl⁻ is due to:",o:["Electrostatic attraction","Electron sharing","Coordinate bond","Covalent force"],a:0},
+{u:"Unit 3: Solutions",q:"Molarity is defined as:",o:["Moles of solute per kg of solvent","Moles of solute per litre of solution","Grams of solute per litre","Equivalent of solute per litre"],a:1},
+{u:"Unit 3: Solutions",q:"Normality is defined as:",o:["Moles of solute per litre","Gram equivalents of solute per litre of solution","Moles per kg of solvent","Mass fraction of solute"],a:1},
+{u:"Unit 3: Solutions",q:"The equivalent weight of H₂SO₄ (molecular weight 98) is:",o:["98","49","24.5","196"],a:1},
+{u:"Unit 3: Solutions",q:"The normality of oxalic acid if 0.45 g is dissolved in 100 mL (eq wt = 63) is:",o:["0.071 N","0.71 N","7.1 N","0.0071 N"],a:0},
+{u:"Unit 3: Solutions",q:"Which of the following is a homogeneous mixture?",o:["Sand in water","Oil in water","Salt in water","Chalk in water"],a:2},
+{u:"Unit 3: Solutions",q:"One mole of a substance contains:",o:["6.023 × 10²¹ particles","6.023 × 10²³ particles","6.023 × 10²⁵ particles","6.023 × 10²⁰ particles"],a:1},
+{u:"Unit 3: Solutions",q:"If 4 g of NaOH (mol wt 40) is dissolved in 500 mL solution, the molarity is:",o:["0.1 M","0.2 M","0.4 M","0.05 M"],a:1},
+{u:"Unit 3: Solutions",q:"The solvent is the component present in:",o:["Smaller amount","Larger amount","Equal amount","Fixed amount"],a:1},
+{u:"Unit 3: Solutions",q:"Molality is the number of moles of solute dissolved in:",o:["1 L of solution","1 L of solvent","1 kg of solvent","1 kg of solution"],a:2},
+{u:"Unit 3: Solutions",q:"The normality of a 1M H₂SO₄ solution is:",o:["1 N","2 N","0.5 N","4 N"],a:1},
+{u:"Unit 4: Acids and Bases",q:"According to Arrhenius theory, an acid is a substance that gives __ in water.",o:["OH⁻ ions","H⁺ ions","Electrons","Protons to solvent"],a:1},
+{u:"Unit 4: Acids and Bases",q:"The ionic product of water Kw at 25°C is:",o:["10⁻⁷","10⁻¹⁴","10⁻⁷ × 10⁻⁷","10⁻¹²"],a:1},
+{u:"Unit 4: Acids and Bases",q:"The pH of a neutral solution at 25°C is:",o:["0","14","7","1"],a:2},
+{u:"Unit 4: Acids and Bases",q:"If pH = 3, the [H⁺] concentration is:",o:["10⁻³ mol/L","10³ mol/L","3 mol/L","0.3 mol/L"],a:0},
+{u:"Unit 4: Acids and Bases",q:"A buffer solution resists change in:",o:["Temperature","Volume","pH","Colour"],a:2},
+{u:"Unit 4: Acids and Bases",q:"According to Arrhenius theory, a base gives __ ions in water.",o:["H⁺","OH⁻","Cl⁻","Na⁺"],a:1},
+{u:"Unit 4: Acids and Bases",q:"pH of 0.01 M HCl solution is:",o:["1","2","0.01","7"],a:1},
+{u:"Unit 4: Acids and Bases",q:"A solution with pH less than 7 is:",o:["Neutral","Basic","Acidic","Amphoteric"],a:2},
+{u:"Unit 4: Acids and Bases",q:"An example of a buffer solution is:",o:["NaCl + HCl","CH₃COOH + CH₃COONa","HCl + NaOH","H₂SO₄ + Na₂SO₄"],a:1},
+{u:"Unit 5: Electrochemistry",q:"Electrolytes are substances that conduct electricity in:",o:["Solid state only","Molten or dissolved state","Gas phase","All states always"],a:1},
+{u:"Unit 5: Electrochemistry",q:"The process of decomposition of a substance by passing electric current is called:",o:["Distillation","Electrolysis","Corrosion","Smelting"],a:1},
+{u:"Unit 5: Electrochemistry",q:"In a galvanic cell, chemical energy is converted to:",o:["Heat energy","Light energy","Electrical energy","Mechanical energy"],a:2},
+{u:"Unit 5: Electrochemistry",q:"Which of the following is an electrolyte?",o:["Sugar","Alcohol","NaCl solution","Oil"],a:2},
+{u:"Unit 5: Electrochemistry",q:"The electrode at which oxidation occurs in electrolysis is:",o:["Cathode","Anode","Both electrodes","Neither"],a:1},
+{u:"Unit 5: Electrochemistry",q:"In electrolysis, cations move towards the:",o:["Anode","Cathode","Both","Neither"],a:1},
+{u:"Unit 5: Electrochemistry",q:"Non-electrolytes are substances that:",o:["Conduct electricity strongly","Do not conduct electricity","Conduct in solid state","Partially conduct always"],a:1},
+{u:"Unit 5: Electrochemistry",q:"The Daniel cell is an example of:",o:["Electrolytic cell","Galvanic cell","Fuel cell","Solar cell"],a:1},
+{u:"Unit 6: Water Technology",q:"Hardness of water is mainly due to dissolved salts of:",o:["Na and K","Ca and Mg","Fe and Al","Cu and Zn"],a:1},
+{u:"Unit 6: Water Technology",q:"Temporary hardness of water is caused by:",o:["CaSO₄","CaCl₂","Ca(HCO₃)₂","MgSO₄"],a:2},
+{u:"Unit 6: Water Technology",q:"Permanent hardness of water is caused by:",o:["Ca(HCO₃)₂","Mg(HCO₃)₂","CaSO₄ and CaCl₂","NaHCO₃"],a:2},
+{u:"Unit 6: Water Technology",q:"Temporary hardness can be removed by:",o:["Adding lime","Boiling","Ion exchange","Reverse osmosis"],a:1},
+{u:"Unit 6: Water Technology",q:"The ion exchange process uses a resin to remove:",o:["Only Cl⁻ ions","Ca²⁺ and Mg²⁺ ions","Only Na⁺ ions","H⁺ ions"],a:1},
+{u:"Unit 6: Water Technology",q:"Soft water is water that:",o:["Contains Ca²⁺ ions","Does not form lather with soap","Forms lather easily with soap","Contains Mg²⁺ ions"],a:2},
+{u:"Unit 6: Water Technology",q:"The unit of hardness of water is:",o:["ppm","mg/L","Parts per million (both are same)","Degrees (all of above are used)"],a:3},
+{u:"Unit 6: Water Technology",q:"A major disadvantage of hard water is:",o:["It is sweet","It wastes soap","It is tasteless","It is transparent"],a:1},
+{u:"Unit 6: Water Technology",q:"The permutit process is an example of:",o:["Boiling","Lime-soda process","Ion exchange process","Distillation"],a:2},
+{u:"Unit 7: Corrosion",q:"Corrosion is an example of:",o:["Physical change","Electrochemical change","Nuclear change","Mechanical change"],a:1},
+{u:"Unit 7: Corrosion",q:"Rusting of iron requires the presence of:",o:["Only water","Only oxygen","Both water and oxygen","Nitrogen"],a:2},
+{u:"Unit 7: Corrosion",q:"The composition cell in corrosion occurs due to:",o:["Difference in temperature","Two different metals in contact with electrolyte","Same metal throughout","Absence of electrolyte"],a:1},
+{u:"Unit 7: Corrosion",q:"Cathodic protection prevents corrosion by:",o:["Painting the surface","Making the structure cathode","Applying acid","Removing oxygen"],a:1},
+{u:"Unit 7: Corrosion",q:"The sacrificial anode method uses which metal to protect iron?",o:["Copper","Gold","Zinc or Magnesium","Lead"],a:2},
+{u:"Unit 7: Corrosion",q:"Galvanising is the process of coating iron with:",o:["Tin","Zinc","Copper","Lead"],a:1},
+{u:"Unit 7: Corrosion",q:"Stress cell corrosion occurs due to difference in:",o:["Composition","Temperature","Stress/strain at different parts of same metal","Colour"],a:2},
+{u:"Unit 7: Corrosion",q:"In the rusting of iron, the iron acts as the:",o:["Cathode","Neutral electrode","Anode","Electrolyte"],a:2},
+{u:"Unit 8: Polymers",q:"The process by which monomers join to form polymers is called:",o:["Hydrolysis","Polymerisation","Condensation only","Electrolysis"],a:1},
+{u:"Unit 8: Polymers",q:"PVC stands for:",o:["Polyvinyl chloride","Polyvinylidene chloride","Polyvinyl compound","Polychloride vinyl"],a:0},
+{u:"Unit 8: Polymers",q:"Teflon is chemically:",o:["Polyvinyl chloride","Polytetrafluoroethylene","Polystyrene","Neoprene"],a:1},
+{u:"Unit 8: Polymers",q:"Addition polymerisation involves:",o:["Loss of small molecules like H₂O","Direct addition of monomers with no byproducts","Ionic reactions","Condensation only"],a:1},
+{u:"Unit 8: Polymers",q:"Thermoplastics can be:",o:["Remolded on heating","Not recycled","Only compressed","Burned only"],a:0},
+{u:"Unit 8: Polymers",q:"Buna-S is a synthetic:",o:["Plastic","Fibre","Elastomer (rubber)","Ceramic"],a:2},
+{u:"Unit 8: Polymers",q:"Neoprene rubber is resistant to:",o:["Water","Oils and chemicals","Both oils and water","UV light only"],a:2},
+{u:"Unit 8: Polymers",q:"Polystyrene is used in:",o:["Electrical insulation and packaging foam","Rubber tyres","Cooking utensils","Water pipes only"],a:0},
+{u:"Unit 8: Polymers",q:"Condensation polymerisation involves loss of:",o:["H₂","CO₂","Small molecules like H₂O","HCl only"],a:2},
+{u:"Unit 8: Polymers",q:"PVC is used in:",o:["Pipes, cables and floor tiles","Aircraft parts","Tyres","Photographic film"],a:0},
+{u:"Unit 9: Fuels",q:"Biogas is mainly composed of:",o:["CO₂","H₂","Methane (CH₄)","N₂"],a:2},
+{u:"Unit 9: Fuels",q:"Which of the following is a renewable fuel?",o:["Coal","Petroleum","Biogas","Natural gas"],a:2},
+{u:"Unit 9: Fuels",q:"The calorific value of a fuel is a measure of its:",o:["Weight","Heat energy released on combustion","Volume","Density"],a:1},
+{u:"Unit 9: Fuels",q:"Biogas is produced from:",o:["Petroleum refining","Fermentation of organic waste","Coal mining","Natural gas wells"],a:1},
+{u:"Unit 10: Environmental Chemistry",q:"The layer of the atmosphere that contains ozone is:",o:["Troposphere","Stratosphere","Mesosphere","Thermosphere"],a:1},
+{u:"Unit 10: Environmental Chemistry",q:"Acid rain is caused by emission of:",o:["CO and CO₂","SO₂ and NOₓ","O₃ and CFC","Ar and He"],a:1},
+{u:"Unit 10: Environmental Chemistry",q:"BOD stands for:",o:["Biological Oxygen Deficiency","Biochemical Oxygen Demand","Biological Oxide Decomposition","Biotic Oxygen Diversity"],a:1},
+{u:"Unit 10: Environmental Chemistry",q:"The greenhouse effect is caused by gases like:",o:["N₂ and O₂","CO₂, CH₄ and H₂O vapour","Ar and Ne","H₂ and He"],a:1},
+{u:"Unit 10: Environmental Chemistry",q:"Ozone layer depletion is mainly caused by:",o:["CO₂","SO₂","CFCs (chlorofluorocarbons)","CO"],a:2},
+{u:"Unit 10: Environmental Chemistry",q:"DO stands for:",o:["Dissolved Oxygen","Dangerous Organism","Daily Output","Diluted Oxidant"],a:0},
+{u:"Unit 10: Environmental Chemistry",q:"The hydrosphere refers to:",o:["Atmosphere of Earth","All water bodies on Earth","Solid outer layer of Earth","Living organisms"],a:1},
+{u:"Unit 10: Environmental Chemistry",q:"Water pollution can be controlled by:",o:["Burning waste","Treating sewage before discharge","Increasing industrial output","Deforestation"],a:1},
+];
+
+var selectedSubject = null;
+var questions = [];
+var userAnswers = [];
+var currentQ = 0;
+var timerInterval = null;
+var timeLeft = 90 * 60;
+var reviewFilter = 'all';
+
+function selectSubject(s){
+  selectedSubject = s;
+  document.getElementById('card-phy').classList.toggle('selected', s==='physics');
+  document.getElementById('card-che').classList.toggle('selected', s==='chemistry');
+  var btn = document.getElementById('startBtn');
+  btn.disabled = false;
+  btn.textContent = 'Start ' + (s==='physics'?'Physics':'Chemistry') + ' Test — 100 Questions';
+}
+
+function startExam(){
+  questions = selectedSubject==='physics' ? PHY_QUESTIONS : CHE_QUESTIONS;
+  userAnswers = new Array(questions.length).fill(-1);
+  currentQ = 0;
+  timeLeft = 90 * 60;
+  showScreen('exam');
+  document.getElementById('examTitle').textContent = (selectedSubject==='physics'?'Physics':'Chemistry') + ' — AP ECET 2026 Mock Test';
+  buildPalette();
+  renderQ();
+  startTimer();
+}
+
+function buildPalette(){
+  var p = document.getElementById('palette');
+  p.innerHTML = '';
+  for(var i=0;i<questions.length;i++){
+    var d = document.createElement('div');
+    d.className = 'pq';
+    d.textContent = i+1;
+    d.setAttribute('data-i', i);
+    d.onclick = (function(idx){return function(){goToQ(idx)}})(i);
+    p.appendChild(d);
+  }
+  updatePalette();
+}
+
+function updatePalette(){
+  var items = document.querySelectorAll('.pq');
+  items.forEach(function(el){
+    var i = parseInt(el.getAttribute('data-i'));
+    el.className = 'pq';
+    if(userAnswers[i] !== -1) el.classList.add('answered');
+    if(i === currentQ) el.classList.add('current');
+  });
+}
+
+function renderQ(){
+  var q = questions[currentQ];
+  document.getElementById('qMeta').textContent = q.u;
+  document.getElementById('qNum').textContent = 'Question ' + (currentQ+1) + ' of ' + questions.length;
+  document.getElementById('qText').textContent = (currentQ+1) + '. ' + q.q;
+  var opts = document.getElementById('options');
+  opts.innerHTML = '';
+  var labels = ['A','B','C','D'];
+  q.o.forEach(function(opt, idx){
+    var d = document.createElement('div');
+    d.className = 'opt' + (userAnswers[currentQ]===idx?' selected':'');
+    d.innerHTML = '<span class="opt-label">'+labels[idx]+'.</span><span>'+opt+'</span>';
+    d.onclick = (function(i){return function(){selectOpt(i)}})(idx);
+    opts.appendChild(d);
+  });
+  var pct = Math.round(((currentQ+1)/questions.length)*100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressText').textContent = 'Question ' + (currentQ+1) + ' of ' + questions.length + ' — ' + document.querySelectorAll('.pq.answered').length + ' answered';
+  updatePalette();
+}
+
+function selectOpt(idx){
+  userAnswers[currentQ] = idx;
+  renderQ();
+}
+
+function goQ(dir){
+  var n = currentQ + dir;
+  if(n>=0 && n<questions.length){currentQ=n; renderQ();}
+}
+function goToQ(i){currentQ=i; renderQ();}
+
+function clearAnswer(){
+  userAnswers[currentQ] = -1;
+  renderQ();
+}
+
+function startTimer(){
+  clearInterval(timerInterval);
+  timerInterval = setInterval(function(){
+    timeLeft--;
+    var m = Math.floor(timeLeft/60);
+    var s = timeLeft%60;
+    var el = document.getElementById('timer');
+    el.textContent = (m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+    el.className = 'timer' + (timeLeft>300?' ok':'');
+    if(timeLeft<=0){clearInterval(timerInterval); submitExam();}
+  },1000);
+}
+
+function confirmSubmit(){
+  var answered = userAnswers.filter(function(a){return a!==-1;}).length;
+  var msg = 'You have answered ' + answered + ' of ' + questions.length + ' questions.\nSubmit the test now?';
+  if(confirm(msg)) submitExam();
+}
+
+function submitExam(){
+  clearInterval(timerInterval);
+  showScreen('result');
+  computeResult();
+}
+
+function computeResult(){
+  var correct=0, wrong=0, skipped=0;
+  questions.forEach(function(q,i){
+    if(userAnswers[i]===-1) skipped++;
+    else if(userAnswers[i]===q.a) correct++;
+    else wrong++;
+  });
+  var pct = Math.round((correct/questions.length)*100);
+  document.getElementById('rCorrect').textContent = correct;
+  document.getElementById('rWrong').textContent = wrong;
+  document.getElementById('rSkip').textContent = skipped;
+  document.getElementById('scoreVal').textContent = pct + '%';
+  document.getElementById('resultTitle').textContent = correct + ' / ' + questions.length + ' Correct';
+  var grade = pct>=75?'Excellent! 🎉':pct>=50?'Good Performance':pct>=35?'Needs Improvement':'Keep Practicing';
+  document.getElementById('resultSub').textContent = grade + ' — ' + selectedSubject.charAt(0).toUpperCase()+selectedSubject.slice(1);
+  var arc = 301.6 * (1 - pct/100);
+  document.getElementById('ringArc').setAttribute('stroke-dashoffset', arc);
+  document.getElementById('ringArc').setAttribute('stroke', pct>=50?'#639922':'#E24B4A');
+  renderReview('all');
+}
+
+function filterReview(f, el){
+  reviewFilter = f;
+  document.querySelectorAll('.ftab').forEach(function(t){t.classList.remove('active')});
+  el.classList.add('active');
+  renderReview(f);
+}
+
+function renderReview(f){
+  var list = document.getElementById('reviewList');
+  list.innerHTML = '';
+  var labels = ['A','B','C','D'];
+  questions.forEach(function(q,i){
+    var ua = userAnswers[i];
+    var status = ua===-1?'skipped':(ua===q.a?'correct':'wrong');
+    if(f!=='all' && f!==status) return;
+    var div = document.createElement('div');
+    div.className = 'review-q';
+    var header = '<div class="rq-num">'+(i+1)+'. '+q.u+'</div><div class="rq-text">'+q.q+'</div>';
+    var opts = '';
+    q.o.forEach(function(opt,idx){
+      var cls = '';
+      if(idx===q.a) cls = (ua===idx?'correct':'missed');
+      else if(idx===ua && ua!==q.a) cls = 'wrong';
+      if(cls){
+        var icon = cls==='correct'?'✓':cls==='wrong'?'✗':'✓';
+        opts += '<div class="review-opt '+cls+'"><span class="opt-icon">'+icon+'</span><span>'+labels[idx]+'. '+opt+'</span></div>';
+      } else {
+        opts += '<div class="review-opt" style="color:var(--color-text-secondary,#666);font-size:13px;padding:6px 10px;"><span style="min-width:16px;font-weight:500;">'+labels[idx]+'.</span><span>'+opt+'</span></div>';
+      }
+    });
+    if(ua===-1) opts += '<div style="font-size:12px;color:#854F0B;padding:4px 0;">Not attempted</div>';
+    div.innerHTML = header + opts;
+    list.appendChild(div);
+  });
+}
+
+function retryExam(){
+  startExam();
+}
+
+function goHome(){
+  showScreen('home');
+  document.getElementById('startBtn').disabled = true;
+  document.getElementById('startBtn').textContent = 'Select a subject to begin';
+  document.getElementById('card-phy').classList.remove('selected');
+  document.getElementById('card-che').classList.remove('selected');
+  selectedSubject = null;
+}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});
+  document.getElementById(id).classList.add('active');
+}
+</script>
+</body>
+</html>
